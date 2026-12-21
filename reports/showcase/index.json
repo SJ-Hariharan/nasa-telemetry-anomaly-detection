@@ -2,7 +2,12 @@
  "note": "Channels chosen by a fixed rule to illustrate outcomes; NOT a representative sample.",
  "sources": {
   "baseline": "full",
+  "robust_ewma": "classical_v2",
   "isolation_forest": "full",
+  "sub_pca": "classical_v2",
+  "ar_ridge": "classical_v2",
+  "arx_ridge": "classical_v2",
+  "tcn": "tcn_v2",
   "lstm": "full",
   "lstm_dynamic": "lstm_dynamic",
   "telemanom": "telemanom"
@@ -64,8 +69,28 @@
     "threshold": 7.000000000000001,
     "calibratable": true
    },
+   "robust_ewma": {
+    "threshold": 1182.051257789135,
+    "calibratable": true
+   },
    "isolation_forest": {
     "threshold": 0.6808102631537566,
+    "calibratable": true
+   },
+   "sub_pca": {
+    "threshold": 2.2442794493580003,
+    "calibratable": true
+   },
+   "ar_ridge": {
+    "threshold": 0.23334133874622945,
+    "calibratable": true
+   },
+   "arx_ridge": {
+    "threshold": 0.2333413387462295,
+    "calibratable": true
+   },
+   "tcn": {
+    "threshold": 0.20395742987317844,
     "calibratable": true
    },
    "lstm": {
@@ -86,8 +111,28 @@
     "threshold": 2.93908315829988,
     "calibratable": true
    },
+   "robust_ewma": {
+    "threshold": 316.6112244129181,
+    "calibratable": true
+   },
    "isolation_forest": {
     "threshold": 0.6347855607718145,
+    "calibratable": true
+   },
+   "sub_pca": {
+    "threshold": 1.2423447883364478,
+    "calibratable": true
+   },
+   "ar_ridge": {
+    "threshold": 0.623828803656315,
+    "calibratable": true
+   },
+   "arx_ridge": {
+    "threshold": 0.5713263538267477,
+    "calibratable": true
+   },
+   "tcn": {
+    "threshold": 0.5372246131532737,
     "calibratable": true
    },
    "lstm": {
@@ -108,8 +153,28 @@
     "threshold": 3.174912030654851,
     "calibratable": true
    },
+   "robust_ewma": {
+    "threshold": 6.007906911448091,
+    "calibratable": true
+   },
    "isolation_forest": {
     "threshold": 0.6764797722556649,
+    "calibratable": true
+   },
+   "sub_pca": {
+    "threshold": 1.3587832523239411,
+    "calibratable": true
+   },
+   "ar_ridge": {
+    "threshold": 0.2867063804141086,
+    "calibratable": true
+   },
+   "arx_ridge": {
+    "threshold": 0.26944526108219785,
+    "calibratable": true
+   },
+   "tcn": {
+    "threshold": 0.19938067394876674,
     "calibratable": true
    },
    "lstm": {
@@ -130,8 +195,28 @@
     "threshold": 1.1920928955078125e-07,
     "calibratable": false
    },
+   "robust_ewma": {
+    "threshold": 1.1920928955078125e-07,
+    "calibratable": false
+   },
    "isolation_forest": {
     "threshold": 0.7674420025121399,
+    "calibratable": true
+   },
+   "sub_pca": {
+    "threshold": 1.1920928955078125e-07,
+    "calibratable": false
+   },
+   "ar_ridge": {
+    "threshold": 1.1920928955078125e-07,
+    "calibratable": false
+   },
+   "arx_ridge": {
+    "threshold": 1.1920928955078125e-07,
+    "calibratable": false
+   },
+   "tcn": {
+    "threshold": 0.2275799688614119,
     "calibratable": true
    },
    "lstm": {
@@ -152,8 +237,28 @@
     "threshold": 5.850460615192661,
     "calibratable": true
    },
+   "robust_ewma": {
+    "threshold": 243.12251806259155,
+    "calibratable": true
+   },
    "isolation_forest": {
     "threshold": 0.6832803072719714,
+    "calibratable": true
+   },
+   "sub_pca": {
+    "threshold": 0.6263570199337433,
+    "calibratable": true
+   },
+   "ar_ridge": {
+    "threshold": 0.3424781918856191,
+    "calibratable": true
+   },
+   "arx_ridge": {
+    "threshold": 0.30319034290447044,
+    "calibratable": true
+   },
+   "tcn": {
+    "threshold": 0.1398149299855692,
     "calibratable": true
    },
    "lstm": {
@@ -174,8 +279,28 @@
     "threshold": 3.867378343579008,
     "calibratable": true
    },
+   "robust_ewma": {
+    "threshold": 74.25995808851954,
+    "calibratable": true
+   },
    "isolation_forest": {
     "threshold": 0.5890231743532517,
+    "calibratable": true
+   },
+   "sub_pca": {
+    "threshold": 1.1992747446286314,
+    "calibratable": true
+   },
+   "ar_ridge": {
+    "threshold": 0.22803461815681,
+    "calibratable": true
+   },
+   "arx_ridge": {
+    "threshold": 0.20458548997121082,
+    "calibratable": true
+   },
+   "tcn": {
+    "threshold": 0.17130826628792864,
     "calibratable": true
    },
    "lstm": {
@@ -196,8 +321,28 @@
     "threshold": 4.735911490817771,
     "calibratable": true
    },
+   "robust_ewma": {
+    "threshold": 352.1804690361023,
+    "calibratable": true
+   },
    "isolation_forest": {
     "threshold": 0.6332311770493565,
+    "calibratable": true
+   },
+   "sub_pca": {
+    "threshold": 0.19571805423310454,
+    "calibratable": true
+   },
+   "ar_ridge": {
+    "threshold": 0.164335892685086,
+    "calibratable": true
+   },
+   "arx_ridge": {
+    "threshold": 0.11210206697240581,
+    "calibratable": true
+   },
+   "tcn": {
+    "threshold": 0.08247032200724448,
     "calibratable": true
    },
    "lstm": {
@@ -228,6 +373,9 @@
  ],
  "model_runs": {
   "telemanom": "telemanom",
-  "lstm": "full"
+  "lstm": "full",
+  "arx_ridge": "classical_v2",
+  "sub_pca": "classical_v2",
+  "tcn": "tcn_v2"
  }
 }

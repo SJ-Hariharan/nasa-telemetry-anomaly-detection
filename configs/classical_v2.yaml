@@ -1,0 +1,30 @@
+# Fast deterministic classical, linear, and subspace detectors (all 81 channels, ~15s CPU).
+inherit: default.yaml
+run_name: classical_v2
+seed: 42
+methods: [robust_ewma, sub_pca, ar_ridge, arx_ridge]
+
+robust_ewma:
+  window: 100
+  min_mad: 0.01
+
+sub_pca:
+  window: 50
+  n_components: 5
+  smoothing_span: 1
+  warmup_fill: 0
+
+ar_ridge:
+  raw_units: true
+  lags: 100
+  alpha: 100.0
+  smoothing_span: 30
+  warmup_fill: 0
+
+arx_ridge:
+  raw_units: true
+  lags: 100
+  alpha: 100.0
+  use_commands: true
+  smoothing_span: 30
+  warmup_fill: 0

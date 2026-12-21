@@ -1,0 +1,10 @@
+detector,run,train_seconds_81ch,infer_us_per_sample,peak_alloc_mb,model_size_kb_P1
+baseline,full,0.06,0.21,0.472,0.3
+robust_ewma,classical_v2,0.69,1.7,13.228,0.3
+isolation_forest,full,21.1,8.8,2.849,2494.0
+sub_pca,classical_v2,0.65,0.33,13.1,3.2
+ar_ridge,classical_v2,0.63,0.25,6.672,3.3
+arx_ridge,classical_v2,0.92,0.69,19.178,4.4
+tcn,tcn_v2,386.66,132.14,11.95,28.9
+lstm,full,3674.86,183.22,19.697,227.3
+telemanom,telemanom,26568.0,503.32,48.992,344.6

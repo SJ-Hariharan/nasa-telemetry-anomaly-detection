@@ -1,0 +1,3 @@
+inherit: tcn_v2.yaml
+run_name: tcn_v2_seed1
+seed: 1

@@ -1,0 +1,416 @@
+{
+  "confound_decomposition": [
+    {
+      "step": "1. Reference LSTM (span=30, static_raw)",
+      "rule": "static_raw",
+      "span": 30,
+      "warmup_fill": 0,
+      "event_f1": 0.09872773536895675,
+      "event_f05": 0.06425543190249072,
+      "event_tp": 97,
+      "event_fp": 1764,
+      "event_precision": 0.05212251477700161,
+      "event_recall": 0.9326923076923077,
+      "point_f1": 0.38705437093629524,
+      "alarming_precision": 0.261455525606469,
+      "premature_alarm_rate": 0.2268041237113402,
+      "adtqc_decision": 0.49776486446264145,
+      "median_decision_latency": 16.0
+    },
+    {
+      "step": "2. + causal persistence (span=30, static_matched)",
+      "rule": "static_matched",
+      "span": 30,
+      "warmup_fill": 0,
+      "event_f1": 0.5925925925925927,
+      "event_f05": 0.48780487804878037,
+      "event_tp": 96,
+      "event_fp": 124,
+      "event_precision": 0.43636363636363634,
+      "event_recall": 0.9230769230769231,
+      "point_f1": 0.3416498653279946,
+      "alarming_precision": 0.9411764705882353,
+      "premature_alarm_rate": 0.4166666666666667,
+      "adtqc_decision": 0.3135432656991501,
+      "median_decision_latency": 14.5
+    },
+    {
+      "step": "3. + causal adaptive IQR (span=30, warmup_fill=0)",
+      "rule": "causal_adaptive",
+      "span": 30,
+      "warmup_fill": 0,
+      "event_f1": 0.6772486772486772,
+      "event_f05": 0.7207207207207208,
+      "event_tp": 64,
+      "event_fp": 21,
+      "event_precision": 0.7529411764705882,
+      "event_recall": 0.6153846153846154,
+      "point_f1": 0.2537929816037632,
+      "alarming_precision": 0.9411764705882353,
+      "premature_alarm_rate": 0.046875,
+      "adtqc_decision": 0.452022476043744,
+      "median_decision_latency": 45.0
+    },
+    {
+      "step": "4. + causal adaptive IQR (span=60, warmup_fill=0)",
+      "rule": "causal_adaptive",
+      "span": 60,
+      "warmup_fill": 0,
+      "event_f1": 0.6703910614525139,
+      "event_f05": 0.7425742574257426,
+      "event_tp": 60,
+      "event_fp": 15,
+      "event_precision": 0.8,
+      "event_recall": 0.5769230769230769,
+      "point_f1": 0.25844326882296476,
+      "alarming_precision": 0.967741935483871,
+      "premature_alarm_rate": 0.06666666666666667,
+      "adtqc_decision": 0.46306825380299466,
+      "median_decision_latency": 45.5
+    },
+    {
+      "step": "5. Reference LSTM + Telemanom batch (span=30, wf=0)",
+      "rule": "telemanom_batch",
+      "span": 30,
+      "warmup_fill": 0,
+      "event_f1": 0.7181818181818181,
+      "event_f05": 0.6954225352112676,
+      "event_tp": 79,
+      "event_fp": 37,
+      "event_precision": 0.6810344827586207,
+      "event_recall": 0.7596153846153846,
+      "point_f1": 0.3386956332448082,
+      "alarming_precision": 0.8586956521739131,
+      "premature_alarm_rate": 0.4430379746835443,
+      "adtqc_decision": 0.295605762102356,
+      "median_decision_latency": 99.0
+    },
+    {
+      "step": "6. + smoothing span=105 (wf=0, telemanom_batch)",
+      "rule": "telemanom_batch",
+      "span": 105,
+      "warmup_fill": 0,
+      "event_f1": 0.6927374301675977,
+      "event_f05": 0.7673267326732672,
+      "event_tp": 62,
+      "event_fp": 13,
+      "event_precision": 0.8266666666666667,
+      "event_recall": 0.5961538461538461,
+      "point_f1": 0.3102890547378636,
+      "alarming_precision": 0.8732394366197183,
+      "premature_alarm_rate": 0.4032258064516129,
+      "adtqc_decision": 0.33193325448160355,
+      "median_decision_latency": 119.0
+    },
+    {
+      "step": "7. + warmup_fill=250 (exact v1 lstm_dynamic)",
+      "rule": "telemanom_batch",
+      "span": 105,
+      "warmup_fill": 250,
+      "event_f1": 0.7039106145251397,
+      "event_f05": 0.7797029702970297,
+      "event_tp": 63,
+      "event_fp": 12,
+      "event_precision": 0.84,
+      "event_recall": 0.6057692307692307,
+      "point_f1": 0.3173167862333049,
+      "alarming_precision": 0.875,
+      "premature_alarm_rate": 0.3968253968253968,
+      "adtqc_decision": 0.32666447266443527,
+      "median_decision_latency": 119.0
+    },
+    {
+      "step": "8. Telemanom-aligned LSTM (span=105, wf=250, batch)",
+      "rule": "telemanom_batch",
+      "span": 105,
+      "warmup_fill": 250,
+      "event_f1": 0.7253886010362695,
+      "event_f05": 0.7608695652173914,
+      "event_tp": 70,
+      "event_fp": 19,
+      "event_precision": 0.7865168539325843,
+      "event_recall": 0.6730769230769231,
+      "point_f1": 0.34285586851319105,
+      "alarming_precision": 0.875,
+      "premature_alarm_rate": 0.5285714285714286,
+      "adtqc_decision": 0.33874943245255346,
+      "median_decision_latency": 84.0
+    }
+  ],
+  "command_ablation": [
+    {
+      "detector": "ar_ridge",
+      "rule": "causal_adaptive",
+      "scope": "all",
+      "event_f1": 0.6629834254143646,
+      "event_precision": 0.7792207792207793,
+      "event_recall": 0.5769230769230769,
+      "event_tp": 60,
+      "event_fp": 17
+    },
+    {
+      "detector": "ar_ridge",
+      "rule": "causal_adaptive",
+      "scope": "SMAP",
+      "event_f1": 0.7479674796747968,
+      "event_precision": 0.8363636363636363,
+      "event_recall": 0.6764705882352942,
+      "event_tp": 46,
+      "event_fp": 9
+    },
+    {
+      "detector": "ar_ridge",
+      "rule": "causal_adaptive",
+      "scope": "MSL",
+      "event_f1": 0.4827586206896552,
+      "event_precision": 0.6363636363636364,
+      "event_recall": 0.3888888888888889,
+      "event_tp": 14,
+      "event_fp": 8
+    },
+    {
+      "detector": "ar_ridge",
+      "rule": "telemanom_batch",
+      "scope": "all",
+      "event_f1": 0.689655172413793,
+      "event_precision": 0.8571428571428571,
+      "event_recall": 0.5769230769230769,
+      "event_tp": 60,
+      "event_fp": 10
+    },
+    {
+      "detector": "ar_ridge",
+      "rule": "telemanom_batch",
+      "scope": "SMAP",
+      "event_f1": 0.7540983606557378,
+      "event_precision": 0.8518518518518519,
+      "event_recall": 0.6764705882352942,
+      "event_tp": 46,
+      "event_fp": 8
+    },
+    {
+      "detector": "ar_ridge",
+      "rule": "telemanom_batch",
+      "scope": "MSL",
+      "event_f1": 0.5384615384615385,
+      "event_precision": 0.875,
+      "event_recall": 0.3888888888888889,
+      "event_tp": 14,
+      "event_fp": 2
+    },
+    {
+      "detector": "arx_ridge",
+      "rule": "causal_adaptive",
+      "scope": "all",
+      "event_f1": 0.6557377049180327,
+      "event_precision": 0.759493670886076,
+      "event_recall": 0.5769230769230769,
+      "event_tp": 60,
+      "event_fp": 19
+    },
+    {
+      "detector": "arx_ridge",
+      "rule": "causal_adaptive",
+      "scope": "SMAP",
+      "event_f1": 0.7419354838709677,
+      "event_precision": 0.8214285714285714,
+      "event_recall": 0.6764705882352942,
+      "event_tp": 46,
+      "event_fp": 10
+    },
+    {
+      "detector": "arx_ridge",
+      "rule": "causal_adaptive",
+      "scope": "MSL",
+      "event_f1": 0.47457627118644075,
+      "event_precision": 0.6086956521739131,
+      "event_recall": 0.3888888888888889,
+      "event_tp": 14,
+      "event_fp": 9
+    },
+    {
+      "detector": "arx_ridge",
+      "rule": "telemanom_batch",
+      "scope": "all",
+      "event_f1": 0.6951871657754011,
+      "event_precision": 0.7831325301204819,
+      "event_recall": 0.625,
+      "event_tp": 65,
+      "event_fp": 18
+    },
+    {
+      "detector": "arx_ridge",
+      "rule": "telemanom_batch",
+      "scope": "SMAP",
+      "event_f1": 0.7328244274809159,
+      "event_precision": 0.7619047619047619,
+      "event_recall": 0.7058823529411765,
+      "event_tp": 48,
+      "event_fp": 15
+    },
+    {
+      "detector": "arx_ridge",
+      "rule": "telemanom_batch",
+      "scope": "MSL",
+      "event_f1": 0.6071428571428571,
+      "event_precision": 0.85,
+      "event_recall": 0.4722222222222222,
+      "event_tp": 17,
+      "event_fp": 3
+    }
+  ],
+  "lco_causal_adaptive": {
+    "arx_ridge": {
+      "chosen_k_per_fold": [
+        {
+          "fold": 0,
+          "k": 9.0
+        },
+        {
+          "fold": 1,
+          "k": 9.0
+        },
+        {
+          "fold": 2,
+          "k": 7.0
+        },
+        {
+          "fold": 3,
+          "k": 9.0
+        },
+        {
+          "fold": 4,
+          "k": 9.0
+        }
+      ],
+      "default_k5": {
+        "event_f05": 0.7142857142857143,
+        "event_f1": 0.6557377049180327,
+        "event_tp": 60,
+        "event_fp": 19,
+        "alarming_precision": 0.9836065573770492
+      },
+      "lco_selected": {
+        "event_f05": 0.7291666666666669,
+        "event_f1": 0.6049382716049383,
+        "event_tp": 49,
+        "event_fp": 9,
+        "alarming_precision": 0.9607843137254902
+      }
+    },
+    "sub_pca": {
+      "chosen_k_per_fold": [
+        {
+          "fold": 0,
+          "k": 9.0
+        },
+        {
+          "fold": 1,
+          "k": 9.0
+        },
+        {
+          "fold": 2,
+          "k": 9.0
+        },
+        {
+          "fold": 3,
+          "k": 9.0
+        },
+        {
+          "fold": 4,
+          "k": 9.0
+        }
+      ],
+      "default_k5": {
+        "event_f05": 0.6572164948453608,
+        "event_f1": 0.5828571428571429,
+        "event_tp": 51,
+        "event_fp": 20,
+        "alarming_precision": 0.9444444444444444
+      },
+      "lco_selected": {
+        "event_f05": 0.704022988505747,
+        "event_f1": 0.593939393939394,
+        "event_tp": 49,
+        "event_fp": 12,
+        "alarming_precision": 0.9423076923076923
+      }
+    },
+    "tcn": {
+      "chosen_k_per_fold": [
+        {
+          "fold": 0,
+          "k": 7.0
+        },
+        {
+          "fold": 1,
+          "k": 7.0
+        },
+        {
+          "fold": 2,
+          "k": 7.0
+        },
+        {
+          "fold": 3,
+          "k": 7.0
+        },
+        {
+          "fold": 4,
+          "k": 7.0
+        }
+      ],
+      "default_k5": {
+        "event_f05": 0.7451923076923076,
+        "event_f1": 0.6813186813186813,
+        "event_tp": 62,
+        "event_fp": 16,
+        "alarming_precision": 0.9538461538461539
+      },
+      "lco_selected": {
+        "event_f05": 0.7758620689655172,
+        "event_f1": 0.6545454545454545,
+        "event_tp": 54,
+        "event_fp": 7,
+        "alarming_precision": 0.9310344827586207
+      }
+    },
+    "lstm": {
+      "chosen_k_per_fold": [
+        {
+          "fold": 0,
+          "k": 9.0
+        },
+        {
+          "fold": 1,
+          "k": 5.0
+        },
+        {
+          "fold": 2,
+          "k": 5.0
+        },
+        {
+          "fold": 3,
+          "k": 9.0
+        },
+        {
+          "fold": 4,
+          "k": 9.0
+        }
+      ],
+      "default_k5": {
+        "event_f05": 0.7425742574257426,
+        "event_f1": 0.6703910614525139,
+        "event_tp": 60,
+        "event_fp": 15,
+        "alarming_precision": 0.967741935483871
+      },
+      "lco_selected": {
+        "event_f05": 0.720108695652174,
+        "event_f1": 0.6235294117647059,
+        "event_tp": 53,
+        "event_fp": 13,
+        "alarming_precision": 0.9636363636363636
+      }
+    }
+  }
+}

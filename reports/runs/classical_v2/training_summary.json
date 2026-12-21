@@ -1,0 +1,3741 @@
+{
+ "run_name": "classical_v2",
+ "methods": [
+  "robust_ewma",
+  "sub_pca",
+  "ar_ridge",
+  "arx_ridge"
+ ],
+ "n_channels": 81,
+ "total_seconds": 3.9,
+ "sum_method_seconds": 2.9,
+ "channels": [
+  {
+   "chan_id": "P-1",
+   "spacecraft": "SMAP",
+   "train_len": 2872,
+   "test_len": 8505,
+   "split_idx": 2298,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 6.007906911448091,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005226480836236934,
+     "calibratable": true,
+     "val_len": 574
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.3587832523239411,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005226480836236934,
+     "calibratable": true,
+     "val_len": 574
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.2867063804141086,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005226480836236934,
+     "calibratable": true,
+     "val_len": 574
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.26944526108219785,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005226480836236934,
+     "calibratable": true,
+     "val_len": 574
+    }
+   }
+  },
+  {
+   "chan_id": "S-1",
+   "spacecraft": "SMAP",
+   "train_len": 2818,
+   "test_len": 7331,
+   "split_idx": 2254,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 67.66351859474092,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.0624258953612424,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.44064075999739866,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.44229179383535094,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564
+    }
+   }
+  },
+  {
+   "chan_id": "E-1",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8516,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 243.12251806259155,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.6263570199337433,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.3424781918856191,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.30319034290447044,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "E-2",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8532,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 285.5122685432434,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.003472222222222222,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.45203599090466207,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.20984610514507368,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.16397276501666097,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "E-3",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8307,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 4.052886281632874,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.08089736093452178,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.09665398320572982,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.09612906900611319,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "E-4",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8354,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 78.63497513908831,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.6122017092294746,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.1964772091055362,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.10503210401740032,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "E-5",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8294,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 243.12251806259155,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.6263570199337433,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.3424781918856191,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.3010929116254058,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "E-6",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8300,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 293.4484392404556,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.0958727598960647,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.004726560534123693,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.002638209087334942,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "E-7",
+   "spacecraft": "SMAP",
+   "train_len": 2769,
+   "test_len": 8310,
+   "split_idx": 2215,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 282.59408473968506,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 554
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.8601404881508778,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005415162454873646,
+     "calibratable": true,
+     "val_len": 554
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.05120628218929439,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005415162454873646,
+     "calibratable": true,
+     "val_len": 554
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.031730136845582874,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005415162454873646,
+     "calibratable": true,
+     "val_len": 554
+    }
+   }
+  },
+  {
+   "chan_id": "E-8",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8532,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 259.5610976219177,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.001736111111111111,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.2847622384025172,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.16784998273880972,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.09150379082219491,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "E-9",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8302,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 352.1804690361023,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.19571805423310454,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.164335892685086,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.11210206697240581,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "E-10",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8505,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 243.5375988483429,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.6253226125632277,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.3410842857473944,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.2888265871388302,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "E-11",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8514,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 243.41564774513245,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.6255675629272885,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.3424754200419798,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.29806538608042,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "E-12",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8512,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 243.12251806259155,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.6263570199337433,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.3424781918856191,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.30421306029195255,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "E-13",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8640,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 37.652962514360674,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.8003081120082663,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.2755377796302439,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.24624926638701458,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "A-1",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8640,
+   "split_idx": 2304,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "D-1",
+   "spacecraft": "SMAP",
+   "train_len": 2849,
+   "test_len": 8509,
+   "split_idx": 2279,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 2.697962990966923,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0017543859649122807,
+     "calibratable": true,
+     "val_len": 570
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.8330237226658528,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005263157894736842,
+     "calibratable": true,
+     "val_len": 570
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.0710673252904253,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005263157894736842,
+     "calibratable": true,
+     "val_len": 570
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.0628576089469595,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005263157894736842,
+     "calibratable": true,
+     "val_len": 570
+    }
+   }
+  },
+  {
+   "chan_id": "P-2",
+   "spacecraft": "SMAP",
+   "train_len": 2821,
+   "test_len": 8209,
+   "split_idx": 2257,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 2.857721328660287,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.7627782150629338,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.037077124151111335,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.03638971852396286,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564
+    }
+   }
+  },
+  {
+   "chan_id": "P-3",
+   "spacecraft": "SMAP",
+   "train_len": 2855,
+   "test_len": 8493,
+   "split_idx": 2284,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 10.893156490303971,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.3243298110746039,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.1750449672767151,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.17578743909329375,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571
+    }
+   }
+  },
+  {
+   "chan_id": "D-2",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8595,
+   "split_idx": 2304,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "D-3",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8640,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 2.2194934194948557,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.007245941437223032,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.015510026458640868,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.015522302822961223,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "D-4",
+   "spacecraft": "SMAP",
+   "train_len": 2833,
+   "test_len": 8473,
+   "split_idx": 2266,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 55.652010440826416,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 567
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.09916566515129975,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005291005291005291,
+     "calibratable": true,
+     "val_len": 567
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.018020239563898227,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005291005291005291,
+     "calibratable": true,
+     "val_len": 567
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.018118096442136095,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005291005291005291,
+     "calibratable": true,
+     "val_len": 567
+    }
+   }
+  },
+  {
+   "chan_id": "A-2",
+   "spacecraft": "SMAP",
+   "train_len": 2648,
+   "test_len": 7914,
+   "split_idx": 2118,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.3009536260963885,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005660377358490566,
+     "calibratable": true,
+     "val_len": 530
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.3702696502641809,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005660377358490566,
+     "calibratable": true,
+     "val_len": 530
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.21906858669753054,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005660377358490566,
+     "calibratable": true,
+     "val_len": 530
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.2188904096298723,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005660377358490566,
+     "calibratable": true,
+     "val_len": 530
+    }
+   }
+  },
+  {
+   "chan_id": "A-3",
+   "spacecraft": "SMAP",
+   "train_len": 2736,
+   "test_len": 8205,
+   "split_idx": 2189,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.3602144283651512,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0018281535648994515,
+     "calibratable": true,
+     "val_len": 547
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.2729711716787167,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005484460694698354,
+     "calibratable": true,
+     "val_len": 547
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.15156407481474646,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005484460694698354,
+     "calibratable": true,
+     "val_len": 547
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.1530331444699211,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005484460694698354,
+     "calibratable": true,
+     "val_len": 547
+    }
+   }
+  },
+  {
+   "chan_id": "A-4",
+   "spacecraft": "SMAP",
+   "train_len": 2690,
+   "test_len": 8080,
+   "split_idx": 2152,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.3665972861387368,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0055762081784386614,
+     "calibratable": true,
+     "val_len": 538
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.4455954843283052,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0055762081784386614,
+     "calibratable": true,
+     "val_len": 538
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.20005487415514225,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0055762081784386614,
+     "calibratable": true,
+     "val_len": 538
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.19954173831101027,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0055762081784386614,
+     "calibratable": true,
+     "val_len": 538
+    }
+   }
+  },
+  {
+   "chan_id": "G-1",
+   "spacecraft": "SMAP",
+   "train_len": 2820,
+   "test_len": 8469,
+   "split_idx": 2256,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 2.315450224850189,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.3625775554444681,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.1737907194625375,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.1736202241318703,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564
+    }
+   }
+  },
+  {
+   "chan_id": "G-2",
+   "spacecraft": "SMAP",
+   "train_len": 2478,
+   "test_len": 7361,
+   "split_idx": 1982,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 496
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 496
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 496
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 496
+    }
+   }
+  },
+  {
+   "chan_id": "D-5",
+   "spacecraft": "SMAP",
+   "train_len": 2561,
+   "test_len": 7628,
+   "split_idx": 2049,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 0.0303804874420166,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 512
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 8.912788595423402e-05,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005859375,
+     "calibratable": true,
+     "val_len": 512
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.00042354268302867215,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005859375,
+     "calibratable": true,
+     "val_len": 512
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.0004164906978138736,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005859375,
+     "calibratable": true,
+     "val_len": 512
+    }
+   }
+  },
+  {
+   "chan_id": "D-6",
+   "spacecraft": "SMAP",
+   "train_len": 2594,
+   "test_len": 7884,
+   "split_idx": 2075,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 4.646491794611879,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 519
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.41012064986377944,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005780346820809248,
+     "calibratable": true,
+     "val_len": 519
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.1797970336828117,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005780346820809248,
+     "calibratable": true,
+     "val_len": 519
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.16192983787564846,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005780346820809248,
+     "calibratable": true,
+     "val_len": 519
+    }
+   }
+  },
+  {
+   "chan_id": "D-7",
+   "spacecraft": "SMAP",
+   "train_len": 2583,
+   "test_len": 7642,
+   "split_idx": 2066,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 517
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 517
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 517
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 517
+    }
+   }
+  },
+  {
+   "chan_id": "F-1",
+   "spacecraft": "SMAP",
+   "train_len": 2869,
+   "test_len": 8584,
+   "split_idx": 2295,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 74.25995808851954,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005226480836236934,
+     "calibratable": true,
+     "val_len": 574
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1992747446286314,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005226480836236934,
+     "calibratable": true,
+     "val_len": 574
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.22803461815681,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005226480836236934,
+     "calibratable": true,
+     "val_len": 574
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.20458548997121082,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005226480836236934,
+     "calibratable": true,
+     "val_len": 574
+    }
+   }
+  },
+  {
+   "chan_id": "P-4",
+   "spacecraft": "SMAP",
+   "train_len": 2609,
+   "test_len": 7783,
+   "split_idx": 2087,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 522
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 522
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 522
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 522
+    }
+   }
+  },
+  {
+   "chan_id": "G-3",
+   "spacecraft": "SMAP",
+   "train_len": 2624,
+   "test_len": 7907,
+   "split_idx": 2099,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 525
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.0036081149727290596,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 525
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.005649248032131959,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 525
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.007261925246622683,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005714285714285714,
+     "calibratable": true,
+     "val_len": 525
+    }
+   }
+  },
+  {
+   "chan_id": "T-1",
+   "spacecraft": "SMAP",
+   "train_len": 2875,
+   "test_len": 8612,
+   "split_idx": 2300,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 20.696367797658127,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0052173913043478265,
+     "calibratable": true,
+     "val_len": 575
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.2370969029798274,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0052173913043478265,
+     "calibratable": true,
+     "val_len": 575
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.05657071129742577,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0052173913043478265,
+     "calibratable": true,
+     "val_len": 575
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.05657071129742589,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0052173913043478265,
+     "calibratable": true,
+     "val_len": 575
+    }
+   }
+  },
+  {
+   "chan_id": "T-2",
+   "spacecraft": "SMAP",
+   "train_len": 2855,
+   "test_len": 8625,
+   "split_idx": 2284,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 21.674380927814525,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.23898852064695794,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.7798217659730212,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.7798093324107856,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571
+    }
+   }
+  },
+  {
+   "chan_id": "D-8",
+   "spacecraft": "SMAP",
+   "train_len": 2602,
+   "test_len": 7874,
+   "split_idx": 2082,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 520
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 520
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 520
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 520
+    }
+   }
+  },
+  {
+   "chan_id": "D-9",
+   "spacecraft": "SMAP",
+   "train_len": 2583,
+   "test_len": 7406,
+   "split_idx": 2066,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 517
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 517
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 517
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 517
+    }
+   }
+  },
+  {
+   "chan_id": "F-2",
+   "spacecraft": "SMAP",
+   "train_len": 2861,
+   "test_len": 8626,
+   "split_idx": 2289,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 76.8759575995462,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005244755244755245,
+     "calibratable": true,
+     "val_len": 572
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.4113143004709605,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005244755244755245,
+     "calibratable": true,
+     "val_len": 572
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.19367301607605428,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005244755244755245,
+     "calibratable": true,
+     "val_len": 572
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.19352640291900178,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005244755244755245,
+     "calibratable": true,
+     "val_len": 572
+    }
+   }
+  },
+  {
+   "chan_id": "G-4",
+   "spacecraft": "SMAP",
+   "train_len": 2551,
+   "test_len": 7632,
+   "split_idx": 2041,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 225.51342248916626,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 510
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.5846650560667003,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0058823529411764705,
+     "calibratable": true,
+     "val_len": 510
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.012136129325963588,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0058823529411764705,
+     "calibratable": true,
+     "val_len": 510
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.012210134043457183,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.0058823529411764705,
+     "calibratable": true,
+     "val_len": 510
+    }
+   }
+  },
+  {
+   "chan_id": "T-3",
+   "spacecraft": "SMAP",
+   "train_len": 2876,
+   "test_len": 8579,
+   "split_idx": 2301,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.4434531282068064,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 575
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.10529330298616348,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0052173913043478265,
+     "calibratable": true,
+     "val_len": 575
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.020446303122552745,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0052173913043478265,
+     "calibratable": true,
+     "val_len": 575
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.020291827894028152,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0052173913043478265,
+     "calibratable": true,
+     "val_len": 575
+    }
+   }
+  },
+  {
+   "chan_id": "D-11",
+   "spacecraft": "SMAP",
+   "train_len": 2611,
+   "test_len": 7431,
+   "split_idx": 2089,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 192.71384477615356,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 522
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.272010593055458,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005747126436781609,
+     "calibratable": true,
+     "val_len": 522
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.3291142129212153,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005747126436781609,
+     "calibratable": true,
+     "val_len": 522
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.3298311336564218,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005747126436781609,
+     "calibratable": true,
+     "val_len": 522
+    }
+   }
+  },
+  {
+   "chan_id": "D-12",
+   "spacecraft": "SMAP",
+   "train_len": 312,
+   "test_len": 7918,
+   "split_idx": 250,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 62
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 62
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 62
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 62
+    }
+   }
+  },
+  {
+   "chan_id": "B-1",
+   "spacecraft": "SMAP",
+   "train_len": 2435,
+   "test_len": 8044,
+   "split_idx": 1948,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 487
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 487
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 487
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 487
+    }
+   }
+  },
+  {
+   "chan_id": "G-6",
+   "spacecraft": "SMAP",
+   "train_len": 2881,
+   "test_len": 8640,
+   "split_idx": 2305,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.362644639836143,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 8.781266285237084e-05,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.0026169764376419162,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.0027543533552725186,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "G-7",
+   "spacecraft": "SMAP",
+   "train_len": 2446,
+   "test_len": 8029,
+   "split_idx": 1957,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1182.051257789135,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 489
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 2.2442794493580003,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006134969325153374,
+     "calibratable": true,
+     "val_len": 489
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.23334133874622945,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006134969325153374,
+     "calibratable": true,
+     "val_len": 489
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.2333413387462295,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006134969325153374,
+     "calibratable": true,
+     "val_len": 489
+    }
+   }
+  },
+  {
+   "chan_id": "P-7",
+   "spacecraft": "SMAP",
+   "train_len": 2853,
+   "test_len": 8071,
+   "split_idx": 2282,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 2.120905053220813,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.5492048858268488,
+     "threshold_mode": "static",
+     "seconds": 0.06,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.12220022334504119,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.12293195588043822,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571
+    }
+   }
+  },
+  {
+   "chan_id": "R-1",
+   "spacecraft": "SMAP",
+   "train_len": 2874,
+   "test_len": 7244,
+   "split_idx": 2299,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 575
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 575
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 575
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 575
+    }
+   }
+  },
+  {
+   "chan_id": "A-5",
+   "spacecraft": "SMAP",
+   "train_len": 705,
+   "test_len": 4693,
+   "split_idx": 564,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 0.04290282726287882,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0070921985815602835,
+     "calibratable": true,
+     "val_len": 141
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.0001711858685918388,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0070921985815602835,
+     "calibratable": true,
+     "val_len": 141
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.00021829698315210412,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0070921985815602835,
+     "calibratable": true,
+     "val_len": 141
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.0002181712952139217,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0070921985815602835,
+     "calibratable": true,
+     "val_len": 141
+    }
+   }
+  },
+  {
+   "chan_id": "A-6",
+   "spacecraft": "SMAP",
+   "train_len": 682,
+   "test_len": 4453,
+   "split_idx": 546,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 3027.5536477565765,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 136
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 3.4444468174695766,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.007352941176470588,
+     "calibratable": true,
+     "val_len": 136
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.9702290360566533,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.007352941176470588,
+     "calibratable": true,
+     "val_len": 136
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.971474664724875,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.007352941176470588,
+     "calibratable": true,
+     "val_len": 136
+    }
+   }
+  },
+  {
+   "chan_id": "A-7",
+   "spacecraft": "SMAP",
+   "train_len": 2879,
+   "test_len": 8631,
+   "split_idx": 2303,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 2.74947527995496,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.386362201998794,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.3192987000133687,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.31955071340387886,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "D-13",
+   "spacecraft": "SMAP",
+   "train_len": 1490,
+   "test_len": 7663,
+   "split_idx": 1192,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 298
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 298
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 298
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 298
+    }
+   }
+  },
+  {
+   "chan_id": "A-8",
+   "spacecraft": "SMAP",
+   "train_len": 762,
+   "test_len": 8375,
+   "split_idx": 610,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 0.0025033950805664062,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 152
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.003096138105814487,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006578947368421052,
+     "calibratable": true,
+     "val_len": 152
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 3.7260465215291026e-06,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006578947368421052,
+     "calibratable": true,
+     "val_len": 152
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 3.791530457173444e-06,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.006578947368421052,
+     "calibratable": true,
+     "val_len": 152
+    }
+   }
+  },
+  {
+   "chan_id": "A-9",
+   "spacecraft": "SMAP",
+   "train_len": 762,
+   "test_len": 8434,
+   "split_idx": 610,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 0.2049153447151184,
+     "threshold_mode": "static",
+     "seconds": 0.03,
+     "val_flag_rate": 0.006578947368421052,
+     "calibratable": true,
+     "val_len": 152
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.003115060099357123,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006578947368421052,
+     "calibratable": true,
+     "val_len": 152
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.00019020978093634312,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006578947368421052,
+     "calibratable": true,
+     "val_len": 152
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.00019689936050025107,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006578947368421052,
+     "calibratable": true,
+     "val_len": 152
+    }
+   }
+  },
+  {
+   "chan_id": "F-3",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8376,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.3624759121391423,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.001736111111111111,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 8.712280456945038e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": false,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.002665710849338857,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.0027153820568529144,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "M-6",
+   "spacecraft": "MSL",
+   "train_len": 1565,
+   "test_len": 2049,
+   "split_idx": 1252,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 313
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 313
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 313
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 313
+    }
+   }
+  },
+  {
+   "chan_id": "M-1",
+   "spacecraft": "MSL",
+   "train_len": 2209,
+   "test_len": 2277,
+   "split_idx": 1767,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 46.62812305144095,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.006787330316742082,
+     "calibratable": true,
+     "val_len": 442
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.9001210702310324,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006787330316742082,
+     "calibratable": true,
+     "val_len": 442
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.294639542827593,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.006787330316742082,
+     "calibratable": true,
+     "val_len": 442
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.2852262110420846,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006787330316742082,
+     "calibratable": true,
+     "val_len": 442
+    }
+   }
+  },
+  {
+   "chan_id": "M-2",
+   "spacecraft": "MSL",
+   "train_len": 2208,
+   "test_len": 2277,
+   "split_idx": 1766,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 22.360585558567657,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.006787330316742082,
+     "calibratable": true,
+     "val_len": 442
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.7588042192566193,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006787330316742082,
+     "calibratable": true,
+     "val_len": 442
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.4927237215215846,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.006787330316742082,
+     "calibratable": true,
+     "val_len": 442
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.4963973387001416,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006787330316742082,
+     "calibratable": true,
+     "val_len": 442
+    }
+   }
+  },
+  {
+   "chan_id": "S-2",
+   "spacecraft": "MSL",
+   "train_len": 926,
+   "test_len": 1827,
+   "split_idx": 741,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 185
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 185
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 185
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 185
+    }
+   }
+  },
+  {
+   "chan_id": "P-10",
+   "spacecraft": "MSL",
+   "train_len": 4308,
+   "test_len": 6100,
+   "split_idx": 3446,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 3.303885229114677,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.00580046403712297,
+     "calibratable": true,
+     "val_len": 862
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.274060403371875,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.00580046403712297,
+     "calibratable": true,
+     "val_len": 862
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.0013369496784479446,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.00580046403712297,
+     "calibratable": true,
+     "val_len": 862
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.0013350161937136196,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.00580046403712297,
+     "calibratable": true,
+     "val_len": 862
+    }
+   }
+  },
+  {
+   "chan_id": "T-4",
+   "spacecraft": "MSL",
+   "train_len": 2272,
+   "test_len": 2217,
+   "split_idx": 1818,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 200.0204563140869,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 454
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.9520384976010978,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006607929515418502,
+     "calibratable": true,
+     "val_len": 454
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.31426892107956417,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.006607929515418502,
+     "calibratable": true,
+     "val_len": 454
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.31562554745679144,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006607929515418502,
+     "calibratable": true,
+     "val_len": 454
+    }
+   }
+  },
+  {
+   "chan_id": "T-5",
+   "spacecraft": "MSL",
+   "train_len": 2272,
+   "test_len": 2218,
+   "split_idx": 1818,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 454
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 454
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 454
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 454
+    }
+   }
+  },
+  {
+   "chan_id": "F-7",
+   "spacecraft": "MSL",
+   "train_len": 2511,
+   "test_len": 5054,
+   "split_idx": 2009,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 316.6112244129181,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.00199203187250996,
+     "calibratable": true,
+     "val_len": 502
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.2423447883364478,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.00597609561752988,
+     "calibratable": true,
+     "val_len": 502
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.623828803656315,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.00597609561752988,
+     "calibratable": true,
+     "val_len": 502
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.5713263538267477,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.00597609561752988,
+     "calibratable": true,
+     "val_len": 502
+    }
+   }
+  },
+  {
+   "chan_id": "M-3",
+   "spacecraft": "MSL",
+   "train_len": 2037,
+   "test_len": 2127,
+   "split_idx": 1630,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 294.95973730087246,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.007371007371007371,
+     "calibratable": true,
+     "val_len": 407
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.4124665543259974,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.007371007371007371,
+     "calibratable": true,
+     "val_len": 407
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.2777957591176389,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.007371007371007371,
+     "calibratable": true,
+     "val_len": 407
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.27804300833725293,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.007371007371007371,
+     "calibratable": true,
+     "val_len": 407
+    }
+   }
+  },
+  {
+   "chan_id": "M-4",
+   "spacecraft": "MSL",
+   "train_len": 2076,
+   "test_len": 2038,
+   "split_idx": 1661,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 309.5110468864441,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.007228915662650603,
+     "calibratable": true,
+     "val_len": 415
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.5814735083754013,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.007228915662650603,
+     "calibratable": true,
+     "val_len": 415
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.3404749043665398,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.007228915662650603,
+     "calibratable": true,
+     "val_len": 415
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.33966389668893715,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.007228915662650603,
+     "calibratable": true,
+     "val_len": 415
+    }
+   }
+  },
+  {
+   "chan_id": "M-5",
+   "spacecraft": "MSL",
+   "train_len": 2032,
+   "test_len": 2303,
+   "split_idx": 1626,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 274.2605984210968,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0024630541871921183,
+     "calibratable": true,
+     "val_len": 406
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.8636032388587844,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.007389162561576354,
+     "calibratable": true,
+     "val_len": 406
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.37523225956699663,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.007389162561576354,
+     "calibratable": true,
+     "val_len": 406
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.37416706478686285,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.007389162561576354,
+     "calibratable": true,
+     "val_len": 406
+    }
+   }
+  },
+  {
+   "chan_id": "P-15",
+   "spacecraft": "MSL",
+   "train_len": 3682,
+   "test_len": 2856,
+   "split_idx": 2946,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 41.06578013439729,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005434782608695652,
+     "calibratable": true,
+     "val_len": 736
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.25695852017646265,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005434782608695652,
+     "calibratable": true,
+     "val_len": 736
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.029541881478154845,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005434782608695652,
+     "calibratable": true,
+     "val_len": 736
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.02947522698033262,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005434782608695652,
+     "calibratable": true,
+     "val_len": 736
+    }
+   }
+  },
+  {
+   "chan_id": "C-1",
+   "spacecraft": "MSL",
+   "train_len": 2158,
+   "test_len": 2264,
+   "split_idx": 1726,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 5.887469739396547,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.006944444444444444,
+     "calibratable": true,
+     "val_len": 432
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.42955552849671813,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006944444444444444,
+     "calibratable": true,
+     "val_len": 432
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.2204544055441374,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.006944444444444444,
+     "calibratable": true,
+     "val_len": 432
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.201452013972915,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006944444444444444,
+     "calibratable": true,
+     "val_len": 432
+    }
+   }
+  },
+  {
+   "chan_id": "C-2",
+   "spacecraft": "MSL",
+   "train_len": 764,
+   "test_len": 2051,
+   "split_idx": 611,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 153
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 153
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 153
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 153
+    }
+   }
+  },
+  {
+   "chan_id": "T-12",
+   "spacecraft": "MSL",
+   "train_len": 1145,
+   "test_len": 2430,
+   "split_idx": 916,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 9.346025876182127,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.008733624454148471,
+     "calibratable": true,
+     "val_len": 229
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.19034022028326603,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.008733624454148471,
+     "calibratable": true,
+     "val_len": 229
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.17229326652006524,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.008733624454148471,
+     "calibratable": true,
+     "val_len": 229
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.17232833063318168,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.008733624454148471,
+     "calibratable": true,
+     "val_len": 229
+    }
+   }
+  },
+  {
+   "chan_id": "T-13",
+   "spacecraft": "MSL",
+   "train_len": 1145,
+   "test_len": 2430,
+   "split_idx": 916,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 9.34064304968541,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.008733624454148471,
+     "calibratable": true,
+     "val_len": 229
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.0896550158114664,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.008733624454148471,
+     "calibratable": true,
+     "val_len": 229
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.1379764028763233,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.008733624454148471,
+     "calibratable": true,
+     "val_len": 229
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.1373216846531496,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.008733624454148471,
+     "calibratable": true,
+     "val_len": 229
+    }
+   }
+  },
+  {
+   "chan_id": "F-4",
+   "spacecraft": "MSL",
+   "train_len": 2244,
+   "test_len": 3422,
+   "split_idx": 1795,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 9.832957052512738,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0066815144766146995,
+     "calibratable": true,
+     "val_len": 449
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.4503822915968463,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0066815144766146995,
+     "calibratable": true,
+     "val_len": 449
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.18481324564186233,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0066815144766146995,
+     "calibratable": true,
+     "val_len": 449
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.15832982672323884,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0066815144766146995,
+     "calibratable": true,
+     "val_len": 449
+    }
+   }
+  },
+  {
+   "chan_id": "F-5",
+   "spacecraft": "MSL",
+   "train_len": 2598,
+   "test_len": 3922,
+   "split_idx": 2078,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 10.38558181781998,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0057692307692307696,
+     "calibratable": true,
+     "val_len": 520
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.17939044140190427,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0057692307692307696,
+     "calibratable": true,
+     "val_len": 520
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.11945783723328032,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0057692307692307696,
+     "calibratable": true,
+     "val_len": 520
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.11076752009078578,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0057692307692307696,
+     "calibratable": true,
+     "val_len": 520
+    }
+   }
+  },
+  {
+   "chan_id": "D-14",
+   "spacecraft": "MSL",
+   "train_len": 3675,
+   "test_len": 2625,
+   "split_idx": 2940,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 735
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 735
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 735
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 735
+    }
+   }
+  },
+  {
+   "chan_id": "T-9",
+   "spacecraft": "MSL",
+   "train_len": 439,
+   "test_len": 1096,
+   "split_idx": 351,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 170.2290096729987,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.011363636363636364,
+     "calibratable": true,
+     "val_len": 88
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.5881914264533697,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.011363636363636364,
+     "calibratable": true,
+     "val_len": 88
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.0419933332377266,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.011363636363636364,
+     "calibratable": true,
+     "val_len": 88
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.04199516995585985,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.011363636363636364,
+     "calibratable": true,
+     "val_len": 88
+    }
+   }
+  },
+  {
+   "chan_id": "P-14",
+   "spacecraft": "MSL",
+   "train_len": 2880,
+   "test_len": 6100,
+   "split_idx": 2304,
+   "constant_train": true,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 0.026967376470565796,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 9.806478621348802e-05,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 8.839700671208574e-05,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 8.894353102530835e-05,
+     "threshold_mode": "static",
+     "seconds": 0.02,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576
+    }
+   }
+  },
+  {
+   "chan_id": "T-8",
+   "spacecraft": "MSL",
+   "train_len": 748,
+   "test_len": 1519,
+   "split_idx": 598,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 264.8962581306649,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.006666666666666667,
+     "calibratable": true,
+     "val_len": 150
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.4488770602623215,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.006666666666666667,
+     "calibratable": true,
+     "val_len": 150
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.16852945585833976,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.006666666666666667,
+     "calibratable": true,
+     "val_len": 150
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.16519628493430832,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.006666666666666667,
+     "calibratable": true,
+     "val_len": 150
+    }
+   }
+  },
+  {
+   "chan_id": "P-11",
+   "spacecraft": "MSL",
+   "train_len": 3969,
+   "test_len": 3535,
+   "split_idx": 3175,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 19.49612740751933,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005037783375314861,
+     "calibratable": true,
+     "val_len": 794
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.6426057102987247,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005037783375314861,
+     "calibratable": true,
+     "val_len": 794
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.08778525120302183,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005037783375314861,
+     "calibratable": true,
+     "val_len": 794
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.08788414250934302,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005037783375314861,
+     "calibratable": true,
+     "val_len": 794
+    }
+   }
+  },
+  {
+   "chan_id": "D-15",
+   "spacecraft": "MSL",
+   "train_len": 2074,
+   "test_len": 2158,
+   "split_idx": 1659,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 115.67180820640272,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.007228915662650603,
+     "calibratable": true,
+     "val_len": 415
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.284799634960545,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.007228915662650603,
+     "calibratable": true,
+     "val_len": 415
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.7312038767412271,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.007228915662650603,
+     "calibratable": true,
+     "val_len": 415
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.5978950366774582,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.007228915662650603,
+     "calibratable": true,
+     "val_len": 415
+    }
+   }
+  },
+  {
+   "chan_id": "D-16",
+   "spacecraft": "MSL",
+   "train_len": 1451,
+   "test_len": 2191,
+   "split_idx": 1161,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 290
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.01625732546280208,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 290
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.004467512456263423,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 290
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.14177946514481096,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006896551724137931,
+     "calibratable": true,
+     "val_len": 290
+    }
+   }
+  },
+  {
+   "chan_id": "M-7",
+   "spacecraft": "MSL",
+   "train_len": 1587,
+   "test_len": 2156,
+   "split_idx": 1270,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 1.1920928955078125e-07,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 317
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 0.023874666432945214,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": true,
+     "val_len": 317
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.010996854623248509,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 317
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.016328973687495234,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.006309148264984227,
+     "calibratable": true,
+     "val_len": 317
+    }
+   }
+  },
+  {
+   "chan_id": "F-8",
+   "spacecraft": "MSL",
+   "train_len": 3342,
+   "test_len": 2487,
+   "split_idx": 2674,
+   "constant_train": false,
+   "methods": {
+    "robust_ewma": {
+     "status": "ok",
+     "threshold": 438.9256626367569,
+     "threshold_mode": "static",
+     "seconds": 0.0,
+     "val_flag_rate": 0.0014970059880239522,
+     "calibratable": true,
+     "val_len": 668
+    },
+    "sub_pca": {
+     "status": "ok",
+     "threshold": 1.3274951365518874,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005988023952095809,
+     "calibratable": true,
+     "val_len": 668
+    },
+    "ar_ridge": {
+     "status": "ok",
+     "threshold": 0.40834063253668584,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005988023952095809,
+     "calibratable": true,
+     "val_len": 668
+    },
+    "arx_ridge": {
+     "status": "ok",
+     "threshold": 0.3946063596399721,
+     "threshold_mode": "static",
+     "seconds": 0.01,
+     "val_flag_rate": 0.005988023952095809,
+     "calibratable": true,
+     "val_len": 668
+    }
+   }
+  }
+ ],
+ "failures": []
+}

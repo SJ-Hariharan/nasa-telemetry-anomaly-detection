@@ -1,0 +1,25 @@
+# Lightweight Causal Dilated 1D-CNN (TCN) forecaster (TSB-AD CNN family, seed 42).
+# Tuned for Apple M1 MPS throughput (~3.7s on P-1, ~4.5 min for 81 channels).
+inherit: default.yaml
+run_name: tcn_v2
+seed: 42
+methods: [tcn]
+
+tcn:
+  raw_units: true
+  window: 60
+  channels: 24
+  kernel_size: 3
+  dilations: [1, 2, 4]
+  dropout: 0.2
+  batch_size: 256
+  epochs: 20
+  learning_rate: 1.0e-3
+  patience: 6
+  min_delta: 1.0e-6
+  max_train_windows: 2000
+  use_commands: true
+  smoothing_span: 30
+  warmup_fill: 0
+  restore_best: true
+  device: mps

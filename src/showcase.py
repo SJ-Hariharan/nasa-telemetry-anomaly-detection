@@ -17,13 +17,33 @@ import numpy as np
 import pandas as pd
 
 from src.data.loader import load_channel
+from src.models.causal_threshold import causal_adaptive_hysteresis
+from src.models.lstm import smooth_errors
 from src.utils.config import resolve_path
 from src.utils.reproducibility import get_logger
 
 log = get_logger("showcase")
-SOURCES = {"baseline": "full", "isolation_forest": "full", "lstm": "full", "lstm_dynamic": "lstm_dynamic",
-           "telemanom": "telemanom"}
-MODEL_METHODS = {"telemanom": "telemanom", "lstm": "full"}   # method -> run whose saved models are copied
+SOURCES = {
+    "baseline": "full",
+    "robust_ewma": "classical_v2",
+    "isolation_forest": "full",
+    "sub_pca": "classical_v2",
+    "ar_ridge": "classical_v2",
+    "arx_ridge": "classical_v2",
+    "tcn": "tcn_v2",
+    "lstm": "full",
+    "lstm_dynamic": "lstm_dynamic",
+    "telemanom": "telemanom",
+}
+FORECASTERS = {"ar_ridge", "arx_ridge", "tcn", "lstm", "telemanom"}
+CAUSAL_SHOWCASE_METHODS = ("arx_ridge", "tcn", "lstm", "sub_pca")
+MODEL_METHODS = {
+    "telemanom": "telemanom",
+    "lstm": "full",
+    "arx_ridge": "classical_v2",
+    "sub_pca": "classical_v2",
+    "tcn": "tcn_v2",
+}   # method -> run whose saved models are copied locally (gitignored)
 N_MODEL_CHANNELS = 2
 
 
@@ -80,6 +100,30 @@ def build_showcase(cfg: dict, out: Path | None = None) -> Path:
             t[f"{m}_pred"] = s[f"{m}_pred"].astype(np.int8)
             if f"{m}_threshold" in s:
                 t[f"{m}_threshold"] = s[f"{m}_threshold"].astype(np.float32)
+            if f"{m}_forecast" in s:
+                t[f"{m}_forecast"] = s[f"{m}_forecast"].astype(np.float32)
+            # Precompute strictly causal adaptive predictions for offline fresh-clone comparison
+            if m in CAUSAL_SHOWCASE_METHODS:
+                vals = test[:, 0].astype(np.float64)
+                if m in FORECASTERS and f"{m}_forecast" in s:
+                    raw_err = np.abs(vals - s[f"{m}_forecast"].to_numpy(dtype=np.float64))
+                    sc_causal = smooth_errors(raw_err, 60, 0)
+                else:
+                    raw_s = s[f"{m}_score"].to_numpy(dtype=np.float64)
+                    # Scale Sub-PCA back to benchmark units using fit std if available
+                    scale = 1.0
+                    if m == "sub_pca":
+                        sp_idx = info[chan].get("split_idx")
+                        tr_arr = load_channel(raw_dir, chan, "train")
+                        if sp_idx is None:
+                            sp_idx = int(round(len(tr_arr) * 0.8))
+                        sd = float(tr_arr[: int(sp_idx), 0].std())
+                        scale = sd if sd >= 1e-3 else 1.0
+                    sc_causal = smooth_errors(raw_s * scale, 60, 0)
+                c_pred, c_thr = causal_adaptive_hysteresis(sc_causal, vals, use_value_floors=True)
+                t[f"{m}_causal_score"] = sc_causal.astype(np.float32)
+                t[f"{m}_causal_pred"] = c_pred.astype(np.int8)
+                t[f"{m}_causal_threshold"] = c_thr.astype(np.float32)
             info = {c["chan_id"]: c for c in json.loads((reports / run / "training_summary.json").read_text())["channels"]}
             thresholds.setdefault(chan, {})[m] = {"threshold": info[chan]["methods"][m]["threshold"],
                                                   "calibratable": info[chan]["methods"][m].get("calibratable")}

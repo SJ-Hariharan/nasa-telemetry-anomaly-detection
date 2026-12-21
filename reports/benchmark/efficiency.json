@@ -1,0 +1,74 @@
+[
+  {
+    "detector": "baseline",
+    "run": "full",
+    "train_seconds_81ch": 0.06,
+    "infer_us_per_sample": 0.21,
+    "peak_alloc_mb": 0.472,
+    "model_size_kb_P1": 0.3
+  },
+  {
+    "detector": "robust_ewma",
+    "run": "classical_v2",
+    "train_seconds_81ch": 0.69,
+    "infer_us_per_sample": 1.7,
+    "peak_alloc_mb": 13.228,
+    "model_size_kb_P1": 0.3
+  },
+  {
+    "detector": "isolation_forest",
+    "run": "full",
+    "train_seconds_81ch": 21.1,
+    "infer_us_per_sample": 8.8,
+    "peak_alloc_mb": 2.849,
+    "model_size_kb_P1": 2494.0
+  },
+  {
+    "detector": "sub_pca",
+    "run": "classical_v2",
+    "train_seconds_81ch": 0.65,
+    "infer_us_per_sample": 0.33,
+    "peak_alloc_mb": 13.1,
+    "model_size_kb_P1": 3.2
+  },
+  {
+    "detector": "ar_ridge",
+    "run": "classical_v2",
+    "train_seconds_81ch": 0.63,
+    "infer_us_per_sample": 0.25,
+    "peak_alloc_mb": 6.672,
+    "model_size_kb_P1": 3.3
+  },
+  {
+    "detector": "arx_ridge",
+    "run": "classical_v2",
+    "train_seconds_81ch": 0.92,
+    "infer_us_per_sample": 0.69,
+    "peak_alloc_mb": 19.178,
+    "model_size_kb_P1": 4.4
+  },
+  {
+    "detector": "tcn",
+    "run": "tcn_v2",
+    "train_seconds_81ch": 386.66,
+    "infer_us_per_sample": 132.14,
+    "peak_alloc_mb": 11.95,
+    "model_size_kb_P1": 28.9
+  },
+  {
+    "detector": "lstm",
+    "run": "full",
+    "train_seconds_81ch": 3674.86,
+    "infer_us_per_sample": 183.22,
+    "peak_alloc_mb": 19.697,
+    "model_size_kb_P1": 227.3
+  },
+  {
+    "detector": "telemanom",
+    "run": "telemanom",
+    "train_seconds_81ch": 26568.0,
+    "infer_us_per_sample": 503.32,
+    "peak_alloc_mb": 48.992,
+    "model_size_kb_P1": 344.6
+  }
+]

@@ -33,7 +33,7 @@ def main(argv: list[str] | None = None) -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["download", "validate", "train", "evaluate", "all", "predict",
                                                    "calibration", "seeds", "demo", "derive", "compare",
-                                                   "showcase"])
+                                                   "showcase", "factorial", "resilience"])
     parser.add_argument("--config", default="configs/default.yaml")
     parser.add_argument("--force", action="store_true", help="re-download even if files verify")
     parser.add_argument("--from-dir", help="[download] import an existing local copy (e.g. /kaggle/input) after "
@@ -48,6 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", help="[predict] where to write the result CSV")
     parser.add_argument("--runs", nargs="*", help="[seeds] run names under reports/runs/ that differ only in seed")
     parser.add_argument("--n-boot", type=int, default=100, help="[calibration] bootstrap resamples")
+    parser.add_argument("--handle-missing", action="store_true", help="[predict] causally forward-fill NaN/inf inputs")
     args = parser.parse_args(argv)
     if args.command == "demo":                       # self-contained: its own config, no NASA data needed
         from src.demo import DemoRefused, run_demo
@@ -85,6 +86,23 @@ def main(argv: list[str] | None = None) -> int:
         from src.showcase import build_showcase
 
         build_showcase(cfg)
+    elif args.command == "factorial":
+        from src.evaluation.factorial import run_factorial_benchmark
+
+        reports = resolve_path(cfg["output"]["reports_dir"])
+        models = resolve_path(cfg["output"]["models_dir"])
+        run_factorial_benchmark(raw_dir, reports, models, reports.parent / "benchmark")
+        print((reports.parent / "benchmark" / "factorial_matrix.md").read_text())
+    elif args.command == "resilience":
+        from src.streaming.fault_injection import run_resilience_suite
+
+        reports = resolve_path(cfg["output"]["reports_dir"])
+        models = resolve_path(cfg["output"]["models_dir"])
+        run_name = args.run or "classical_v2"
+        method = args.method or "arx_ridge"
+        chans = ["P-1", "S-1", "E-1", "F-1", "M-1", "M-2", "F-7", "T-8"]
+        res = run_resilience_suite(raw_dir, models / run_name, method, chans, out_dir=reports.parent / "benchmark")
+        print(json.dumps(res["summary"], indent=2))
     elif args.command == "compare":
         from src.evaluation.compare import DEFAULT_RUNS, write_benchmark
 

@@ -1,0 +1,1956 @@
+{
+ "run_name": "tcn_v2_seed2",
+ "methods": [
+  "tcn"
+ ],
+ "n_channels": 81,
+ "total_seconds": 374.4,
+ "sum_method_seconds": 373.6,
+ "channels": [
+  {
+   "chan_id": "P-1",
+   "spacecraft": "SMAP",
+   "train_len": 2872,
+   "test_len": 8505,
+   "split_idx": 2298,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.20127407077792073,
+     "threshold_mode": "static",
+     "seconds": 6.27,
+     "val_flag_rate": 0.005226480836236934,
+     "calibratable": true,
+     "val_len": 574,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.034089263528585434,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "S-1",
+   "spacecraft": "SMAP",
+   "train_len": 2818,
+   "test_len": 7331,
+   "split_idx": 2254,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.44474460288489753,
+     "threshold_mode": "static",
+     "seconds": 5.23,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.18688759207725525,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-1",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8516,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.1274719298087483,
+     "threshold_mode": "static",
+     "seconds": 5.54,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.006937433499842882,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-2",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8532,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.10196292804671364,
+     "threshold_mode": "static",
+     "seconds": 5.53,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.0067247916013002396,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-3",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8307,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.14218183939417908,
+     "threshold_mode": "static",
+     "seconds": 5.47,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 17,
+     "epochs_run": 20,
+     "best_val_mse": 0.0037309532053768635,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-4",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8354,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.0984350338520398,
+     "threshold_mode": "static",
+     "seconds": 5.44,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.003166158450767398,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-5",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8294,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.1328391824788443,
+     "threshold_mode": "static",
+     "seconds": 5.44,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 18,
+     "epochs_run": 20,
+     "best_val_mse": 0.007907334715127945,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-6",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8300,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.026065544774713262,
+     "threshold_mode": "static",
+     "seconds": 5.43,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 16,
+     "epochs_run": 20,
+     "best_val_mse": 0.00034062244230881333,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-7",
+   "spacecraft": "SMAP",
+   "train_len": 2769,
+   "test_len": 8310,
+   "split_idx": 2215,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.05744647859012634,
+     "threshold_mode": "static",
+     "seconds": 5.1,
+     "val_flag_rate": 0.005415162454873646,
+     "calibratable": true,
+     "val_len": 554,
+     "best_epoch": 8,
+     "epochs_run": 15,
+     "best_val_mse": 0.0019603106193244457,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-8",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8532,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.0819279310138165,
+     "threshold_mode": "static",
+     "seconds": 5.48,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.0030529173091053963,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-9",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8302,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.0815226237366127,
+     "threshold_mode": "static",
+     "seconds": 5.45,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 17,
+     "epochs_run": 20,
+     "best_val_mse": 0.004355018492788076,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-10",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8505,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.11354740951266398,
+     "threshold_mode": "static",
+     "seconds": 5.49,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.006373359356075525,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-11",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8514,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.10409592287363072,
+     "threshold_mode": "static",
+     "seconds": 5.6,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.00648804334923625,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-12",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8512,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.11467492702493398,
+     "threshold_mode": "static",
+     "seconds": 5.51,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.005685601849108934,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "E-13",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8640,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.21147514098027892,
+     "threshold_mode": "static",
+     "seconds": 5.47,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.026286376640200615,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "A-1",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8640,
+   "split_idx": 2304,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.022779324175126667,
+     "threshold_mode": "static",
+     "seconds": 5.5,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 18,
+     "epochs_run": 20,
+     "best_val_mse": 0.00035671063233166933,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-1",
+   "spacecraft": "SMAP",
+   "train_len": 2849,
+   "test_len": 8509,
+   "split_idx": 2279,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.06254163893227038,
+     "threshold_mode": "static",
+     "seconds": 4.34,
+     "val_flag_rate": 0.005263157894736842,
+     "calibratable": true,
+     "val_len": 570,
+     "best_epoch": 5,
+     "epochs_run": 12,
+     "best_val_mse": 0.002681107260286808,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "P-2",
+   "spacecraft": "SMAP",
+   "train_len": 2821,
+   "test_len": 8209,
+   "split_idx": 2257,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.05867325651401399,
+     "threshold_mode": "static",
+     "seconds": 4.68,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564,
+     "best_epoch": 8,
+     "epochs_run": 15,
+     "best_val_mse": 0.001700553228147328,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "P-3",
+   "spacecraft": "SMAP",
+   "train_len": 2855,
+   "test_len": 8493,
+   "split_idx": 2284,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.2037710326088528,
+     "threshold_mode": "static",
+     "seconds": 5.41,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.009099581278860569,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-2",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8595,
+   "split_idx": 2304,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.08388240771638425,
+     "threshold_mode": "static",
+     "seconds": 4.25,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 5,
+     "epochs_run": 12,
+     "best_val_mse": 0.0011639136355370283,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-3",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8640,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.03459095349359932,
+     "threshold_mode": "static",
+     "seconds": 5.36,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 12,
+     "epochs_run": 19,
+     "best_val_mse": 0.0007660487899556756,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-4",
+   "spacecraft": "SMAP",
+   "train_len": 2833,
+   "test_len": 8473,
+   "split_idx": 2266,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.046486586923936646,
+     "threshold_mode": "static",
+     "seconds": 5.31,
+     "val_flag_rate": 0.005291005291005291,
+     "calibratable": true,
+     "val_len": 567,
+     "best_epoch": 12,
+     "epochs_run": 19,
+     "best_val_mse": 0.000849131669383496,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "A-2",
+   "spacecraft": "SMAP",
+   "train_len": 2648,
+   "test_len": 7914,
+   "split_idx": 2118,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.22543758684769385,
+     "threshold_mode": "static",
+     "seconds": 5.27,
+     "val_flag_rate": 0.005660377358490566,
+     "calibratable": true,
+     "val_len": 530,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.036602359265089035,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "A-3",
+   "spacecraft": "SMAP",
+   "train_len": 2736,
+   "test_len": 8205,
+   "split_idx": 2189,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.14340687357590734,
+     "threshold_mode": "static",
+     "seconds": 5.37,
+     "val_flag_rate": 0.005484460694698354,
+     "calibratable": true,
+     "val_len": 547,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.017110565677285194,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "A-4",
+   "spacecraft": "SMAP",
+   "train_len": 2690,
+   "test_len": 8080,
+   "split_idx": 2152,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.20919275544838772,
+     "threshold_mode": "static",
+     "seconds": 5.33,
+     "val_flag_rate": 0.0055762081784386614,
+     "calibratable": true,
+     "val_len": 538,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.020717401057481766,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "G-1",
+   "spacecraft": "SMAP",
+   "train_len": 2820,
+   "test_len": 8469,
+   "split_idx": 2256,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.1841965907871313,
+     "threshold_mode": "static",
+     "seconds": 5.51,
+     "val_flag_rate": 0.005319148936170213,
+     "calibratable": true,
+     "val_len": 564,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.028224479407072067,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "G-2",
+   "spacecraft": "SMAP",
+   "train_len": 2478,
+   "test_len": 7361,
+   "split_idx": 1982,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.036825626244678764,
+     "threshold_mode": "static",
+     "seconds": 5.24,
+     "val_flag_rate": 0.006048387096774193,
+     "calibratable": true,
+     "val_len": 496,
+     "best_epoch": 15,
+     "epochs_run": 20,
+     "best_val_mse": 0.0009792405180633068,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-5",
+   "spacecraft": "SMAP",
+   "train_len": 2561,
+   "test_len": 7628,
+   "split_idx": 2049,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.026719847538527536,
+     "threshold_mode": "static",
+     "seconds": 5.29,
+     "val_flag_rate": 0.005859375,
+     "calibratable": true,
+     "val_len": 512,
+     "best_epoch": 18,
+     "epochs_run": 20,
+     "best_val_mse": 0.0004430031403899193,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-6",
+   "spacecraft": "SMAP",
+   "train_len": 2594,
+   "test_len": 7884,
+   "split_idx": 2075,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.08927103571074212,
+     "threshold_mode": "static",
+     "seconds": 5.26,
+     "val_flag_rate": 0.005780346820809248,
+     "calibratable": true,
+     "val_len": 519,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.0028133993037045,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-7",
+   "spacecraft": "SMAP",
+   "train_len": 2583,
+   "test_len": 7642,
+   "split_idx": 2066,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.04187836807922319,
+     "threshold_mode": "static",
+     "seconds": 4.38,
+     "val_flag_rate": 0.005802707930367505,
+     "calibratable": true,
+     "val_len": 517,
+     "best_epoch": 8,
+     "epochs_run": 15,
+     "best_val_mse": 0.0010568216675892472,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "F-1",
+   "spacecraft": "SMAP",
+   "train_len": 2869,
+   "test_len": 8584,
+   "split_idx": 2295,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.19030602919943265,
+     "threshold_mode": "static",
+     "seconds": 5.5,
+     "val_flag_rate": 0.005226480836236934,
+     "calibratable": true,
+     "val_len": 574,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.0335361547768116,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "P-4",
+   "spacecraft": "SMAP",
+   "train_len": 2609,
+   "test_len": 7783,
+   "split_idx": 2087,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.03709455355018985,
+     "threshold_mode": "static",
+     "seconds": 5.27,
+     "val_flag_rate": 0.005747126436781609,
+     "calibratable": true,
+     "val_len": 522,
+     "best_epoch": 18,
+     "epochs_run": 20,
+     "best_val_mse": 0.0010190646862611175,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "G-3",
+   "spacecraft": "SMAP",
+   "train_len": 2624,
+   "test_len": 7907,
+   "split_idx": 2099,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.03898265575244002,
+     "threshold_mode": "static",
+     "seconds": 5.26,
+     "val_flag_rate": 0.005714285714285714,
+     "calibratable": true,
+     "val_len": 525,
+     "best_epoch": 16,
+     "epochs_run": 20,
+     "best_val_mse": 0.00032621040008962154,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "T-1",
+   "spacecraft": "SMAP",
+   "train_len": 2875,
+   "test_len": 8612,
+   "split_idx": 2300,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.08776971363893969,
+     "threshold_mode": "static",
+     "seconds": 5.56,
+     "val_flag_rate": 0.0052173913043478265,
+     "calibratable": true,
+     "val_len": 575,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.0045871492475271225,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "T-2",
+   "spacecraft": "SMAP",
+   "train_len": 2855,
+   "test_len": 8625,
+   "split_idx": 2284,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.09382891355063111,
+     "threshold_mode": "static",
+     "seconds": 5.47,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.00517613347619772,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-8",
+   "spacecraft": "SMAP",
+   "train_len": 2602,
+   "test_len": 7874,
+   "split_idx": 2082,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.0017090439796447754,
+     "threshold_mode": "static",
+     "seconds": 4.18,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 520,
+     "best_epoch": 6,
+     "epochs_run": 13,
+     "best_val_mse": 2.9206275939941406e-06,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-9",
+   "spacecraft": "SMAP",
+   "train_len": 2583,
+   "test_len": 7406,
+   "split_idx": 2066,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.005176365375518799,
+     "threshold_mode": "static",
+     "seconds": 4.13,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 517,
+     "best_epoch": 6,
+     "epochs_run": 13,
+     "best_val_mse": 2.6794143195729703e-05,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "F-2",
+   "spacecraft": "SMAP",
+   "train_len": 2861,
+   "test_len": 8626,
+   "split_idx": 2289,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.18733272613398358,
+     "threshold_mode": "static",
+     "seconds": 4.55,
+     "val_flag_rate": 0.005244755244755245,
+     "calibratable": true,
+     "val_len": 572,
+     "best_epoch": 6,
+     "epochs_run": 13,
+     "best_val_mse": 0.026322275400161743,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "G-4",
+   "spacecraft": "SMAP",
+   "train_len": 2551,
+   "test_len": 7632,
+   "split_idx": 2041,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.012638015765499019,
+     "threshold_mode": "static",
+     "seconds": 4.72,
+     "val_flag_rate": 0.0058823529411764705,
+     "calibratable": true,
+     "val_len": 510,
+     "best_epoch": 10,
+     "epochs_run": 17,
+     "best_val_mse": 0.00010696500248741359,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "T-3",
+   "spacecraft": "SMAP",
+   "train_len": 2876,
+   "test_len": 8579,
+   "split_idx": 2301,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.019645624356288745,
+     "threshold_mode": "static",
+     "seconds": 3.73,
+     "val_flag_rate": 0.0052173913043478265,
+     "calibratable": true,
+     "val_len": 575,
+     "best_epoch": 1,
+     "epochs_run": 8,
+     "best_val_mse": 0.00018640572670847178,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-11",
+   "spacecraft": "SMAP",
+   "train_len": 2611,
+   "test_len": 7431,
+   "split_idx": 2089,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.7231315184731671,
+     "threshold_mode": "static",
+     "seconds": 5.14,
+     "val_flag_rate": 0.005747126436781609,
+     "calibratable": true,
+     "val_len": 522,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.25948366522789,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-12",
+   "spacecraft": "SMAP",
+   "train_len": 312,
+   "test_len": 7918,
+   "split_idx": 250,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.42241454124450684,
+     "threshold_mode": "static",
+     "seconds": 2.56,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 62,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.17843405902385712,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "B-1",
+   "spacecraft": "SMAP",
+   "train_len": 2435,
+   "test_len": 8044,
+   "split_idx": 1948,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.014022231101989746,
+     "threshold_mode": "static",
+     "seconds": 4.2,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 487,
+     "best_epoch": 6,
+     "epochs_run": 13,
+     "best_val_mse": 0.00019662293198052794,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "G-6",
+   "spacecraft": "SMAP",
+   "train_len": 2881,
+   "test_len": 8640,
+   "split_idx": 2305,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.2959583898511829,
+     "threshold_mode": "static",
+     "seconds": 5.64,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.03971529006958008,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "G-7",
+   "spacecraft": "SMAP",
+   "train_len": 2446,
+   "test_len": 8029,
+   "split_idx": 1957,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.2261326166796184,
+     "threshold_mode": "static",
+     "seconds": 5.15,
+     "val_flag_rate": 0.006134969325153374,
+     "calibratable": true,
+     "val_len": 489,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.03346020355820656,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "P-7",
+   "spacecraft": "SMAP",
+   "train_len": 2853,
+   "test_len": 8071,
+   "split_idx": 2282,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.11896006046463127,
+     "threshold_mode": "static",
+     "seconds": 5.38,
+     "val_flag_rate": 0.005253940455341506,
+     "calibratable": true,
+     "val_len": 571,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.0056163836270570755,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "R-1",
+   "spacecraft": "SMAP",
+   "train_len": 2874,
+   "test_len": 7244,
+   "split_idx": 2299,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.006128072738647461,
+     "threshold_mode": "static",
+     "seconds": 4.44,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 575,
+     "best_epoch": 8,
+     "epochs_run": 15,
+     "best_val_mse": 3.755254510906525e-05,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "A-5",
+   "spacecraft": "SMAP",
+   "train_len": 705,
+   "test_len": 4693,
+   "split_idx": 564,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.016957763376662036,
+     "threshold_mode": "static",
+     "seconds": 2.17,
+     "val_flag_rate": 0.0070921985815602835,
+     "calibratable": true,
+     "val_len": 141,
+     "best_epoch": 16,
+     "epochs_run": 20,
+     "best_val_mse": 0.000284936890238896,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "A-6",
+   "spacecraft": "SMAP",
+   "train_len": 682,
+   "test_len": 4453,
+   "split_idx": 546,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.7461323193915848,
+     "threshold_mode": "static",
+     "seconds": 2.0,
+     "val_flag_rate": 0.007352941176470588,
+     "calibratable": true,
+     "val_len": 136,
+     "best_epoch": 17,
+     "epochs_run": 20,
+     "best_val_mse": 0.15049850940704346,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "A-7",
+   "spacecraft": "SMAP",
+   "train_len": 2879,
+   "test_len": 8631,
+   "split_idx": 2303,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.18069823011869532,
+     "threshold_mode": "static",
+     "seconds": 5.51,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.013571592979133129,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-13",
+   "spacecraft": "SMAP",
+   "train_len": 1490,
+   "test_len": 7663,
+   "split_idx": 1192,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.00011092424392700195,
+     "threshold_mode": "static",
+     "seconds": 3.61,
+     "val_flag_rate": 0.0,
+     "calibratable": false,
+     "val_len": 298,
+     "best_epoch": 10,
+     "epochs_run": 17,
+     "best_val_mse": 1.2290968243178213e-08,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "A-8",
+   "spacecraft": "SMAP",
+   "train_len": 762,
+   "test_len": 8375,
+   "split_idx": 610,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.021399029325256884,
+     "threshold_mode": "static",
+     "seconds": 3.19,
+     "val_flag_rate": 0.006578947368421052,
+     "calibratable": true,
+     "val_len": 152,
+     "best_epoch": 15,
+     "epochs_run": 20,
+     "best_val_mse": 0.00045756399049423635,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "A-9",
+   "spacecraft": "SMAP",
+   "train_len": 762,
+   "test_len": 8434,
+   "split_idx": 610,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.00136944850154343,
+     "threshold_mode": "static",
+     "seconds": 3.2,
+     "val_flag_rate": 0.006578947368421052,
+     "calibratable": true,
+     "val_len": 152,
+     "best_epoch": 13,
+     "epochs_run": 20,
+     "best_val_mse": 4.998923941457178e-07,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "F-3",
+   "spacecraft": "SMAP",
+   "train_len": 2880,
+   "test_len": 8376,
+   "split_idx": 2304,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.27231748416057494,
+     "threshold_mode": "static",
+     "seconds": 5.43,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.03599447011947632,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "M-6",
+   "spacecraft": "MSL",
+   "train_len": 1565,
+   "test_len": 2049,
+   "split_idx": 1252,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.10880516349503178,
+     "threshold_mode": "static",
+     "seconds": 3.25,
+     "val_flag_rate": 0.006389776357827476,
+     "calibratable": true,
+     "val_len": 313,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.005146910436451435,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "M-1",
+   "spacecraft": "MSL",
+   "train_len": 2209,
+   "test_len": 2277,
+   "split_idx": 1767,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.23499802015520221,
+     "threshold_mode": "static",
+     "seconds": 4.3,
+     "val_flag_rate": 0.006787330316742082,
+     "calibratable": true,
+     "val_len": 442,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.06920979917049408,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "M-2",
+   "spacecraft": "MSL",
+   "train_len": 2208,
+   "test_len": 2277,
+   "split_idx": 1766,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.2921255608589611,
+     "threshold_mode": "static",
+     "seconds": 4.26,
+     "val_flag_rate": 0.006787330316742082,
+     "calibratable": true,
+     "val_len": 442,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.028853153809905052,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "S-2",
+   "spacecraft": "MSL",
+   "train_len": 926,
+   "test_len": 1827,
+   "split_idx": 741,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.21467857729968953,
+     "threshold_mode": "static",
+     "seconds": 1.97,
+     "val_flag_rate": 0.005405405405405406,
+     "calibratable": true,
+     "val_len": 185,
+     "best_epoch": 9,
+     "epochs_run": 16,
+     "best_val_mse": 0.026110190898180008,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "P-10",
+   "spacecraft": "MSL",
+   "train_len": 4308,
+   "test_len": 6100,
+   "split_idx": 3446,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.008238969295712047,
+     "threshold_mode": "static",
+     "seconds": 6.58,
+     "val_flag_rate": 0.00580046403712297,
+     "calibratable": true,
+     "val_len": 862,
+     "best_epoch": 16,
+     "epochs_run": 20,
+     "best_val_mse": 6.134076829766855e-05,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "T-4",
+   "spacecraft": "MSL",
+   "train_len": 2272,
+   "test_len": 2217,
+   "split_idx": 1818,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.2315644600605885,
+     "threshold_mode": "static",
+     "seconds": 4.42,
+     "val_flag_rate": 0.006607929515418502,
+     "calibratable": true,
+     "val_len": 454,
+     "best_epoch": 18,
+     "epochs_run": 20,
+     "best_val_mse": 0.04869066923856735,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "T-5",
+   "spacecraft": "MSL",
+   "train_len": 2272,
+   "test_len": 2218,
+   "split_idx": 1818,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.037577126213135775,
+     "threshold_mode": "static",
+     "seconds": 4.36,
+     "val_flag_rate": 0.006607929515418502,
+     "calibratable": true,
+     "val_len": 454,
+     "best_epoch": 18,
+     "epochs_run": 20,
+     "best_val_mse": 0.0007733218371868134,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "F-7",
+   "spacecraft": "MSL",
+   "train_len": 2511,
+   "test_len": 5054,
+   "split_idx": 2009,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.5432169382004742,
+     "threshold_mode": "static",
+     "seconds": 5.79,
+     "val_flag_rate": 0.00597609561752988,
+     "calibratable": true,
+     "val_len": 502,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.1643669307231903,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "M-3",
+   "spacecraft": "MSL",
+   "train_len": 2037,
+   "test_len": 2127,
+   "split_idx": 1630,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.2130767109046515,
+     "threshold_mode": "static",
+     "seconds": 4.07,
+     "val_flag_rate": 0.007371007371007371,
+     "calibratable": true,
+     "val_len": 407,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.013408970087766647,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "M-4",
+   "spacecraft": "MSL",
+   "train_len": 2076,
+   "test_len": 2038,
+   "split_idx": 1661,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.29613665556567925,
+     "threshold_mode": "static",
+     "seconds": 3.99,
+     "val_flag_rate": 0.007228915662650603,
+     "calibratable": true,
+     "val_len": 415,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.02268202416598797,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "M-5",
+   "spacecraft": "MSL",
+   "train_len": 2032,
+   "test_len": 2303,
+   "split_idx": 1626,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.2690561845313126,
+     "threshold_mode": "static",
+     "seconds": 4.09,
+     "val_flag_rate": 0.007389162561576354,
+     "calibratable": true,
+     "val_len": 406,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.05056099221110344,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "P-15",
+   "spacecraft": "MSL",
+   "train_len": 3682,
+   "test_len": 2856,
+   "split_idx": 2946,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.022635461548951376,
+     "threshold_mode": "static",
+     "seconds": 4.29,
+     "val_flag_rate": 0.005434782608695652,
+     "calibratable": true,
+     "val_len": 736,
+     "best_epoch": 6,
+     "epochs_run": 13,
+     "best_val_mse": 0.00021840962290298194,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "C-1",
+   "spacecraft": "MSL",
+   "train_len": 2158,
+   "test_len": 2264,
+   "split_idx": 1726,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.11144216143145241,
+     "threshold_mode": "static",
+     "seconds": 4.23,
+     "val_flag_rate": 0.006944444444444444,
+     "calibratable": true,
+     "val_len": 432,
+     "best_epoch": 18,
+     "epochs_run": 20,
+     "best_val_mse": 0.003966871183365583,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "C-2",
+   "spacecraft": "MSL",
+   "train_len": 764,
+   "test_len": 2051,
+   "split_idx": 611,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.23443222958606594,
+     "threshold_mode": "static",
+     "seconds": 1.97,
+     "val_flag_rate": 0.006535947712418301,
+     "calibratable": true,
+     "val_len": 153,
+     "best_epoch": 15,
+     "epochs_run": 20,
+     "best_val_mse": 0.02026701532304287,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "T-12",
+   "spacecraft": "MSL",
+   "train_len": 1145,
+   "test_len": 2430,
+   "split_idx": 916,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.11607906456106215,
+     "threshold_mode": "static",
+     "seconds": 2.64,
+     "val_flag_rate": 0.008733624454148471,
+     "calibratable": true,
+     "val_len": 229,
+     "best_epoch": 18,
+     "epochs_run": 20,
+     "best_val_mse": 0.00409130472689867,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "T-13",
+   "spacecraft": "MSL",
+   "train_len": 1145,
+   "test_len": 2430,
+   "split_idx": 916,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.18109236603686743,
+     "threshold_mode": "static",
+     "seconds": 2.5,
+     "val_flag_rate": 0.008733624454148471,
+     "calibratable": true,
+     "val_len": 229,
+     "best_epoch": 8,
+     "epochs_run": 15,
+     "best_val_mse": 0.006370871793478727,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "F-4",
+   "spacecraft": "MSL",
+   "train_len": 2244,
+   "test_len": 3422,
+   "split_idx": 1795,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.10271828967620014,
+     "threshold_mode": "static",
+     "seconds": 4.77,
+     "val_flag_rate": 0.0066815144766146995,
+     "calibratable": true,
+     "val_len": 449,
+     "best_epoch": 18,
+     "epochs_run": 20,
+     "best_val_mse": 0.005851224064826965,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "F-5",
+   "spacecraft": "MSL",
+   "train_len": 2598,
+   "test_len": 3922,
+   "split_idx": 2078,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.08879409305986972,
+     "threshold_mode": "static",
+     "seconds": 5.71,
+     "val_flag_rate": 0.0057692307692307696,
+     "calibratable": true,
+     "val_len": 520,
+     "best_epoch": 18,
+     "epochs_run": 20,
+     "best_val_mse": 0.003864746307954192,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-14",
+   "spacecraft": "MSL",
+   "train_len": 3675,
+   "test_len": 2625,
+   "split_idx": 2940,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.031811320971684556,
+     "threshold_mode": "static",
+     "seconds": 5.36,
+     "val_flag_rate": 0.005442176870748299,
+     "calibratable": true,
+     "val_len": 735,
+     "best_epoch": 17,
+     "epochs_run": 20,
+     "best_val_mse": 0.0007994885090738535,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "T-9",
+   "spacecraft": "MSL",
+   "train_len": 439,
+   "test_len": 1096,
+   "split_idx": 351,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.051296612858253945,
+     "threshold_mode": "static",
+     "seconds": 1.17,
+     "val_flag_rate": 0.011363636363636364,
+     "calibratable": true,
+     "val_len": 88,
+     "best_epoch": 16,
+     "epochs_run": 20,
+     "best_val_mse": 0.005021989345550537,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "P-14",
+   "spacecraft": "MSL",
+   "train_len": 2880,
+   "test_len": 6100,
+   "split_idx": 2304,
+   "constant_train": true,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.008115370751770714,
+     "threshold_mode": "static",
+     "seconds": 6.45,
+     "val_flag_rate": 0.005208333333333333,
+     "calibratable": true,
+     "val_len": 576,
+     "best_epoch": 17,
+     "epochs_run": 20,
+     "best_val_mse": 6.026180926710367e-05,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "T-8",
+   "spacecraft": "MSL",
+   "train_len": 748,
+   "test_len": 1519,
+   "split_idx": 598,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.2028499759495095,
+     "threshold_mode": "static",
+     "seconds": 1.56,
+     "val_flag_rate": 0.006666666666666667,
+     "calibratable": true,
+     "val_len": 150,
+     "best_epoch": 9,
+     "epochs_run": 16,
+     "best_val_mse": 0.046897146850824356,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "P-11",
+   "spacecraft": "MSL",
+   "train_len": 3969,
+   "test_len": 3535,
+   "split_idx": 3175,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.08479270041594528,
+     "threshold_mode": "static",
+     "seconds": 5.86,
+     "val_flag_rate": 0.005037783375314861,
+     "calibratable": true,
+     "val_len": 794,
+     "best_epoch": 18,
+     "epochs_run": 20,
+     "best_val_mse": 0.0031488349195569754,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-15",
+   "spacecraft": "MSL",
+   "train_len": 2074,
+   "test_len": 2158,
+   "split_idx": 1659,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.5153149165911057,
+     "threshold_mode": "static",
+     "seconds": 4.07,
+     "val_flag_rate": 0.007228915662650603,
+     "calibratable": true,
+     "val_len": 415,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.11309408396482468,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "D-16",
+   "spacecraft": "MSL",
+   "train_len": 1451,
+   "test_len": 2191,
+   "split_idx": 1161,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.2101257653718346,
+     "threshold_mode": "static",
+     "seconds": 2.57,
+     "val_flag_rate": 0.006896551724137931,
+     "calibratable": true,
+     "val_len": 290,
+     "best_epoch": 8,
+     "epochs_run": 15,
+     "best_val_mse": 0.020243387669324875,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "M-7",
+   "spacecraft": "MSL",
+   "train_len": 1587,
+   "test_len": 2156,
+   "split_idx": 1270,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.1129708805672785,
+     "threshold_mode": "static",
+     "seconds": 3.24,
+     "val_flag_rate": 0.006309148264984227,
+     "calibratable": true,
+     "val_len": 317,
+     "best_epoch": 19,
+     "epochs_run": 20,
+     "best_val_mse": 0.005638784728944302,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  },
+  {
+   "chan_id": "F-8",
+   "spacecraft": "MSL",
+   "train_len": 3342,
+   "test_len": 2487,
+   "split_idx": 2674,
+   "constant_train": false,
+   "methods": {
+    "tcn": {
+     "status": "ok",
+     "threshold": 0.32620539709572144,
+     "threshold_mode": "static",
+     "seconds": 5.15,
+     "val_flag_rate": 0.005988023952095809,
+     "calibratable": true,
+     "val_len": 668,
+     "best_epoch": 17,
+     "epochs_run": 20,
+     "best_val_mse": 0.088572658598423,
+     "device": "mps",
+     "train_device": "mps:0"
+    }
+   }
+  }
+ ],
+ "failures": []
+}
