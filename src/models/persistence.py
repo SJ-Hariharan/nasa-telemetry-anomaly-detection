@@ -16,14 +16,38 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import joblib
+import numpy as np
 import torch
 
+from src.models.classical import ARRidgeDetector, ARXRidgeDetector, RobustEWMADetector, SubPCADetector
 from src.models.detectors import IsolationForestDetector, RollingZScoreDetector
 from src.models.lstm import LSTMDetector, LSTMForecaster, TelemanomDetector
+from src.models.tcn import TCNDetector, TCNForecaster
 from src.preprocessing.scaling import ValueScaler
 
-METHODS = ("baseline", "isolation_forest", "lstm", "telemanom", "lstm_dynamic")
-TRAINABLE = ("baseline", "isolation_forest", "lstm", "telemanom")   # lstm_dynamic is derived from a saved lstm run
+METHODS = (
+    "baseline",
+    "robust_ewma",
+    "isolation_forest",
+    "sub_pca",
+    "ar_ridge",
+    "arx_ridge",
+    "tcn",
+    "lstm",
+    "telemanom",
+    "lstm_dynamic",
+)
+TRAINABLE = (
+    "baseline",
+    "robust_ewma",
+    "isolation_forest",
+    "sub_pca",
+    "ar_ridge",
+    "arx_ridge",
+    "tcn",
+    "lstm",
+    "telemanom",
+)   # lstm_dynamic is derived from a saved lstm run
 CHANNEL_ID = re.compile(r"^[A-Z]-\d{1,3}$")      # benchmark channel ids: P-1, M-6, T-13 ...
 RUN_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")
 
@@ -66,12 +90,25 @@ class DetectorBundle:
                 "threshold": self.threshold, "n_features": self.n_features,
                 "params": self.detector.get_params(), "postprocess": self.postprocess,
                 "calibratable": self.calibratable, "dynamic": self.dynamic}
-        if self.method in ("lstm", "telemanom"):
+        if self.method in ("lstm", "telemanom", "tcn"):
             torch.save(self.detector.model.state_dict(), out / "model.pt")
             meta["best_epoch"] = self.detector.best_epoch
             meta["history"] = self.detector.history
         elif self.method == "isolation_forest":
             joblib.dump(self.detector.model, out / "model.joblib")
+        elif self.method in ("arx_ridge", "ar_ridge"):
+            np.savez(
+                out / "model.npz",
+                coef=self.detector.coef_,
+                intercept=np.array([self.detector.intercept_], dtype=np.float64),
+            )
+            meta["feature_names"] = self.detector.feature_names_
+        elif self.method == "sub_pca":
+            np.savez(
+                out / "model.npz",
+                mean=self.detector.mean_,
+                components=self.detector.components_,
+            )
         (out / "meta.json").write_text(json.dumps(meta, indent=1))
         return out
 
@@ -88,10 +125,31 @@ def load_bundle(models_dir: Path, method: str, chan_id: str) -> DetectorBundle:
     params = meta["params"]
     if method == "baseline":
         det = RollingZScoreDetector(**params)
+    elif method == "robust_ewma":
+        det = RobustEWMADetector(**params)
     elif method == "isolation_forest":
         det = IsolationForestDetector(lags=params["lags"], stat_window=params["stat_window"])
         det.model = joblib.load(path / "model.joblib")
         det.feature_names = params["feature_names"]
+    elif method in ("arx_ridge", "ar_ridge"):
+        cls = ARRidgeDetector if method == "ar_ridge" else ARXRidgeDetector
+        det = cls(**params)
+        data = np.load(path / "model.npz", allow_pickle=False)
+        det.coef_ = np.asarray(data["coef"], dtype=np.float64)
+        det.intercept_ = float(data["intercept"][0])
+        det.n_commands_ = int(params.get("n_commands", max(0, int(meta["n_features"]) - 1)))
+        det.feature_names_ = meta.get("feature_names", [])
+    elif method == "sub_pca":
+        det = SubPCADetector(**params)
+        data = np.load(path / "model.npz", allow_pickle=False)
+        det.mean_ = np.asarray(data["mean"], dtype=np.float64)
+        det.components_ = np.asarray(data["components"], dtype=np.float64)
+    elif method == "tcn":
+        det = TCNDetector(**params)
+        n_in = meta["n_features"] if det.use_commands else 1
+        det.model = TCNForecaster(n_in, det.channels, det.kernel_size, det.dilations, det.dropout)
+        det.model.load_state_dict(torch.load(path / "model.pt", map_location="cpu", weights_only=True))
+        det.model.eval()
     else:
         det = (TelemanomDetector if method == "telemanom" else LSTMDetector)(**params)
         n_in = meta["n_features"] if det.use_commands else 1

@@ -20,10 +20,12 @@ import numpy as np
 import pandas as pd
 
 from src.data.loader import VALUE_COL, label_vector, load_channel, load_labels, select_channels
+from src.models.classical import ARRidgeDetector, ARXRidgeDetector, RobustEWMADetector, SubPCADetector
 from src.models.detectors import IsolationForestDetector, RollingZScoreDetector
 from src.models.decision import decide, threshold_mode
 from src.models.lstm import InsufficientDataError, LSTMDetector, TelemanomDetector
 from src.models.persistence import TRAINABLE, DetectorBundle
+from src.models.tcn import TCNDetector
 from src.models.thresholds import calibrate_threshold, calibration_is_degenerate
 from src.preprocessing.scaling import ValueScaler, chronological_split_index
 from src.utils.config import resolve_path
@@ -35,8 +37,18 @@ log = get_logger("pipeline")
 def build_detector(method: str, cfg: dict):
     if method == "baseline":
         return RollingZScoreDetector(**cfg["baseline"])
+    if method == "robust_ewma":
+        return RobustEWMADetector(**cfg.get("robust_ewma", {}))
     if method == "isolation_forest":
         return IsolationForestDetector(**cfg["isolation_forest"], seed=cfg["seed"])
+    if method == "sub_pca":
+        return SubPCADetector(**cfg.get("sub_pca", {}))
+    if method == "ar_ridge":
+        return ARRidgeDetector(**cfg.get("ar_ridge", {}))
+    if method == "arx_ridge":
+        return ARXRidgeDetector(**cfg.get("arx_ridge", {}))
+    if method == "tcn":
+        return TCNDetector(**cfg.get("tcn", {}), seed=cfg["seed"])
     if method == "lstm":
         return LSTMDetector(**cfg["lstm"], seed=cfg["seed"])
     if method == "telemanom":
@@ -126,7 +138,7 @@ def process_channel(chan_id: str, label_row, raw_dir: Path, cfg: dict, methods: 
             continue
         table[f"{method}_score"] = scores
         table[f"{method}_pred"] = pred
-        if method in ("lstm", "telemanom"):  # forecast in original units, for explanation plots
+        if method in ("lstm", "telemanom", "tcn", "arx_ridge", "ar_ridge"):  # forecast in original units, for explanation plots
             table[f"{method}_forecast"] = det.predict(test_s) * scaler.std + scaler.mean
             val_table[f"{method}_forecast"] = (det.predict(train_s[split - det.warmup:])[det.warmup:]
                                                * scaler.std + scaler.mean)
@@ -142,7 +154,7 @@ def process_channel(chan_id: str, label_row, raw_dir: Path, cfg: dict, methods: 
                   "seconds": round(time.perf_counter() - t0, 2),
                   "val_flag_rate": float(np.mean(val_pred)),
                   "calibratable": not degenerate, "val_len": int(len(val_scores))}
-        if method in ("lstm", "telemanom"):
+        if method in ("lstm", "telemanom", "tcn"):
             m_info.update(best_epoch=det.best_epoch, epochs_run=len(det.history["val_loss"]),
                           best_val_mse=float(min(det.history["val_loss"])), device=det.device_requested, train_device=det.train_device)
         info["methods"][method] = m_info
