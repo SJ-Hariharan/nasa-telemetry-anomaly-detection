@@ -16,15 +16,41 @@ ACCENT = "#4FC3E8"
 LABEL = "#FF6B6B"          # expert-labelled anomaly intervals
 THRESH = "#FFB547"         # thresholds
 TRACE, TRACE_TRAIN = "#D6E2F5", "#7F8DA6"
-METHOD_COLORS = {"baseline": "#A0AEC4", "isolation_forest": "#2EC4B6", "lstm": "#B794FF", "lstm_dynamic": "#F28DD3",
-                 "telemanom": "#6BD98A"}
-METHOD_LABELS = {"baseline": "Rolling z-score", "isolation_forest": "Isolation Forest", "lstm": "LSTM (reference)",
-                 "lstm_dynamic": "LSTM + dynamic threshold", "telemanom": "Telemanom-aligned"}
+METHOD_COLORS = {
+    "baseline": "#A0AEC4",
+    "robust_ewma": "#7C8DA6",
+    "isolation_forest": "#2EC4B6",
+    "sub_pca": "#56B4E9",
+    "ar_ridge": "#F59E7B",
+    "arx_ridge": "#FFB547",
+    "tcn": "#48C774",
+    "lstm": "#B794FF",
+    "lstm_dynamic": "#F28DD3",
+    "telemanom": "#6BD98A",
+}
+METHOD_LABELS = {
+    "baseline": "Rolling z-score",
+    "robust_ewma": "Robust MAD z-score",
+    "isolation_forest": "Isolation Forest",
+    "sub_pca": "Sub-PCA (causal)",
+    "ar_ridge": "AR-Ridge (no cmds)",
+    "arx_ridge": "ARX-Ridge (causal)",
+    "tcn": "Dilated TCN (causal)",
+    "lstm": "LSTM (reference)",
+    "lstm_dynamic": "LSTM + dynamic threshold",
+    "telemanom": "Telemanom-aligned",
+}
 MISSION_COLORS = {"SMAP": "#4FC3E8", "MSL": "#F59E7B"}
 # Redundant (non-colour) encodings so methods stay distinguishable for colour-blind readers and in greyscale.
-METHOD_PATTERNS = {"baseline": "", "isolation_forest": "/", "lstm": "x", "lstm_dynamic": "\\", "telemanom": "."}
-METHOD_SYMBOLS = {"baseline": "circle", "isolation_forest": "diamond", "lstm": "square", "lstm_dynamic": "triangle-up",
-                  "telemanom": "star"}
+METHOD_PATTERNS = {
+    "baseline": "", "robust_ewma": "-", "isolation_forest": "/", "sub_pca": "+",
+    "ar_ridge": "|", "arx_ridge": "o", "tcn": "O", "lstm": "x", "lstm_dynamic": "\\", "telemanom": ".",
+}
+METHOD_SYMBOLS = {
+    "baseline": "circle", "robust_ewma": "circle-open", "isolation_forest": "diamond",
+    "sub_pca": "hexagon", "ar_ridge": "triangle-down", "arx_ridge": "triangle-right",
+    "tcn": "pentagon", "lstm": "square", "lstm_dynamic": "triangle-up", "telemanom": "star",
+}
 PLOT_CONFIG = {"displaylogo": False, "displayModeBar": "hover"}
 
 pio.templates["lab"] = go.layout.Template(layout=go.Layout(
@@ -35,9 +61,9 @@ pio.templates["lab"] = go.layout.Template(layout=go.Layout(
                tickfont=dict(color=MUTED), title=dict(font=dict(color=MUTED))),
     yaxis=dict(gridcolor="rgba(230,237,247,0.07)", zerolinecolor="rgba(230,237,247,0.15)", linecolor=BORDER,
                tickfont=dict(color=MUTED), title=dict(font=dict(color=MUTED))),
-    legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(color=TEXT), orientation="h", y=-0.22, x=0),
+    legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(color=TEXT), orientation="h", y=-0.30, x=0),
     hoverlabel=dict(bgcolor=PANEL, bordercolor=BORDER, font=dict(color=TEXT)),
-    margin=dict(l=8, r=8, t=36, b=8), title=dict(font=dict(size=15, color=TEXT), x=0, xanchor="left"),
+    margin=dict(l=8, r=12, t=44, b=48), title=dict(font=dict(size=14, color=TEXT), x=0, xanchor="left"),
 ))
 pio.templates.default = "lab"
 
