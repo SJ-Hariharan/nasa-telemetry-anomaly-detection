@@ -1,112 +1,63 @@
 # Experiments
 
-Every number below was produced by this repository's code on the real benchmark (81 labelled channels, 104 labelled
-anomaly sequences after merging P-2's overlapping rows). Nothing is copied from papers. Raw outputs:
-`reports/runs/<run>/`; cross-run table: `reports/benchmark/benchmark.md` (`python -m src.cli compare`).
+All results below were measured by this repository's code on the real NASA SMAP/MSL Telemanom benchmark (81 labelled channels, 104 labelled anomaly sequences after merging P-2's overlapping rows). Raw outputs live in `reports/runs/<run>/` and `reports/benchmark/`.
 
-## Protocol (fixed before the new runs)
+---
 
-* Per channel: chronological 80/20 split of the train file into fit / validation; scalers and models fitted on the fit
-  part; test labels are joined only after every prediction is made (`test_thresholds_do_not_depend_on_test_labels`).
-* Static methods (`baseline`, `isolation_forest`, `lstm`): threshold = 99.5% quantile of validation scores.
-* Dynamic methods (`lstm_dynamic`, `telemanom`): Telemanom's label-free threshold with the published constants
-  (p = 0.13, 30 x 70 windows, buffer 100). Nothing was tuned on test labels.
-* Metrics: micro point precision/recall/F1; event metrics where a labelled sequence is found if any flagged sample
-  overlaps it and a false-alarm event is a flagged run overlapping no label (the paper's convention; no point-adjust).
-  Decision latency includes the dynamic threshold's batch delay.
-* Ranking criterion, chosen in advance: mean event F1 over seeds. Point metrics, false alarms and latency are always
-  reported next to it.
-* Every method is scored on all 81 channels. D-12 has only 312 training samples, too few for one l_s = 250
-  training window: the Telemanom-aligned method raises no alarm there and its event counts as missed (not excluded).
+## v2 Factorial Benchmark (`reports/benchmark/factorial_matrix.md`)
 
-## Runs
+Decouples **9 detector families** from **5 decision engines** (`static_raw`, `static_matched`, `causal_evt`, `causal_adaptive`, `telemanom_batch`). All hyperparameters were predeclared prior to test evaluation:
+- `robust_ewma`: trailing median/MAD (`W=100, min_mad=0.01`)
+- `sub_pca`: causal sliding-window SVD (`W=50, k=5`)
+- `ar_ridge` / `arx_ridge`: closed-form Ridge (`lags=100, alpha=100.0, raw_units=True`)
+- `tcn`: Causal Dilated 1D-CNN (`W=60, ch=24, k=3, dilations=[1,2,4], dropout=0.2, lr=1e-3, epochs=20, patience=6, raw_units=True`, 3 seeds on Apple M1 MPS)
+- `static_matched`: validation `Q_0.995` + causal persistence (`confirm=5, cooldown=200`)
+- `causal_adaptive`: trailing median/IQR (`W=1500, warmup=200, k=5.0, min_rel=0.05, min_err=0.05, confirm=15, cooldown=100, release=0.7`)
+- `causal_evt`: fixed-margin drift-baseline POT/EVT fitted once on validation residuals (`q=1e-4, level=0.95, W=500, confirm=10, cooldown=100`; no online GPD refitting)
+- `telemanom_batch`: published constants (`p=0.13, 30×70, buffer=100, l_s=250`)
+
+### Key v2 Tables
+
+See [`reports/benchmark/factorial_matrix.md`](reports/benchmark/factorial_matrix.md) for the full auto-generated tables covering:
+- Strictly causal `causal_adaptive` leaderboard (sorted by ESA Event $F_{0.5}$)
+- Non-causal `telemanom_batch` comparator leaderboard
+- **Ablation 1**: Confound decomposition (Rows 1–7 use identical seed-42 saved reference LSTM weights; Row 1 reproduces v1 exactly at `Event F1 = 0.099, TP = 97, FP = 1,764, Point F1 = 0.387`; Row 2 jumps to **`0.593`** with matched causal persistence alone)
+- **Efficiency Profile**: Apple M1 training time (81 ch), inference latency (µs/sample), peak Python allocation (MB), serialized model size on `P-1` (KB)
+- **Leave-Channels-Out Validation** for `causal_adaptive` `k ∈ {3, 4, 5, 6, 7, 9}` optimizing ESA $F_{0.5}$
+
+### Highlights from `factorial_matrix.csv`, `ablations.json`, and `resilience.json`
+- **Best strictly causal ESA $F_{0.5}$**: `ar_ridge + causal_evt` = **`0.742`** (`Event F1 = 0.655`, `TP = 57/104`, `FP = 13`, unadjusted `Point F1 = 0.467`, `Med dec lat = 47`).
+- **Best unadjusted Point F1 overall**: `arx_ridge + causal_evt` = **`0.471`** (`Event F1 = 0.667`, `TP = 65/104`, `FP = 26`, `Med dec lat = 48`).
+- **Best threshold-free VUS-PR**: `ar_ridge` (deterministic, 1 run) = **`0.479`** (`causal_adaptive` EWMA-60) / **`0.476`** (`telemanom_batch` EWMA-105), outperforming `telemanom` (`0.467 ± 0.007`/`0.468 ± 0.008`, 3 seeds) and `lstm` (`0.448 ± 0.002`/`0.452 ± 0.003`, 3 seeds). Sanity check: constant all-zero scores = **`0.130`** (true prevalence); `range_pr_auc(buffer=0)` matches `sklearn.metrics.average_precision_score` (`0.4899 == 0.4899`).
+- **Best `telemanom_batch` ESA $F_{0.5}$**: `sub_pca` = **`0.810`** (`FP = 6`, `TP = 59/104`).
+- **PA%K Inflation Proof (`reports/benchmark/pa_k_curve.csv`)**: Under `static_raw`, rolling z-score (`baseline`) scores `PA%0 = 0.772` (#1) vs `PA%100 = 0.237` (#8/9). Under `telemanom_batch`, `arx_ridge` scores `PA%0 = 0.849` vs `PA%100 = 0.322`.
+- **Command-channel ablation (`arx_ridge` vs `ar_ridge`)**: Under `static_raw`, raw commands nearly doubled false alarms (`537 → 998`). Under `causal_adaptive`, overall Event F1 dipped (`0.663 → 0.656`). Under `telemanom_batch`, commands helped MSL (`0.538 → 0.607` Event F1, `14 → 17` TP) while hurting SMAP (`0.754 → 0.733`).
+- **Fault-injection resilience (`reports/benchmark/resilience.json`)**: Across 8 representative channels × 6 synthetic perturbations (`dropout_10`, `dropout_50`, `noise_0.5`, `noise_2.0`, `step_drift_0.8`, `flatline_150`): **0 crashes**, `100%` quality-flag rate on dropouts/flatlines/`noise_2.0`, and `avg_suppressed_stale = 7.0` on `dropout_50`.
+
+---
+
+## Preserved v1 Reference Runs (`reports/benchmark/benchmark.md`)
+
+All v1 reference artifacts remain untouched for exact historical traceability:
 
 | Run | Config | What | Status |
 |---|---|---|---|
-| `full`, `full_seed1`, `full_seed2` | `default.yaml`, `seed1/2.yaml` | reference: z-score, Isolation Forest, LSTM (static thresholds) | published reference, unchanged |
-| `lstm_dynamic`, `_seed1`, `_seed2` | `lstm_dynamic*.yaml` | the reference runs' **saved LSTM models** + dynamic threshold (`derive`, no training) | new |
-| `telemanom`, `_seed1`, `_seed2` | `telemanom*.yaml` | Telemanom-aligned LSTM (l_s 250, 2x80, 10-step) + dynamic threshold; `telemanom` also re-runs z-score and Isolation Forest | new |
+| `full`, `full_seed1`, `full_seed2` | `default.yaml`, `seed1/2.yaml` | z-score, Isolation Forest, reference LSTM (static thresholds) | preserved |
+| `lstm_dynamic`, `_seed1`, `_seed2` | `lstm_dynamic*.yaml` | saved reference LSTM + Telemanom dynamic (`span=105, wf=250`) | preserved |
+| `telemanom`, `_seed1`, `_seed2` | `telemanom*.yaml` | Telemanom-aligned LSTM (`l_s=250, 2×80, 10-step`) + dynamic | preserved |
+| `classical_v2` | `classical_v2.yaml` | `robust_ewma`, `sub_pca`, `ar_ridge`, `arx_ridge` (3.9 s CPU) | new (v2) |
+| `tcn_v2`, `_seed1`, `_seed2` | `tcn_v2*.yaml` | Causal Dilated TCN (`W=60, ch=24`, 3 seeds MPS) | new (v2) |
 
-`lstm_dynamic` recomputes forecasts from the saved models and checks them against the reference run's stored forecasts:
-maximum difference 0.0 on all 81 channels in all three seeds, so it changes only the decision rule. The z-score and
-Isolation Forest re-runs inside `telemanom` reproduce `full` exactly (same F1, event F1 and false-alarm count).
-
-## Headline (all 81 channels, mean ± std over 3 seeds)
-
-| Method | Event F1 | Events found (of 104) | False-alarm events | Event precision | Point F1 | Point recall | Median decision latency (samples) |
+| Method (v1 headline) | Event F1 | Events found (of 104) | False-alarm events | Event precision | Point F1 | Point recall | Median decision latency |
 |---|---|---|---|---|---|---|---|
-| Telemanom-aligned LSTM + dynamic threshold (`telemanom`) | 0.733 ± 0.022 | 70 ± 2 | 17 ± 3 | 0.805 ± 0.028 | 0.335 ± 0.019 | 0.234 ± 0.014 | 94 |
-| Reference LSTM models + dynamic threshold (ablation) (`lstm_dynamic`) | 0.716 ± 0.028 | 64 ± 2 | 11 ± 3 | 0.851 ± 0.039 | 0.322 ± 0.009 | 0.220 ± 0.007 | 121 |
-| Reference LSTM, static threshold (`lstm`) | 0.080 ± 0.018 | 97 ± 1 | 2314 ± 567 | 0.042 ± 0.010 | 0.390 ± 0.009 | 0.699 ± 0.009 | 19 |
-| Isolation Forest, static threshold (`isolation_forest`) | 0.062 ± 0.003 | 72 ± 1 | 2133 ± 94 | 0.033 ± 0.002 | 0.302 ± 0.021 | 0.325 ± 0.025 | 27 |
-| Rolling z-score, static threshold (`baseline`) | 0.056 ± 0.000 | 86 ± 0 | 2881 ± 0 | 0.029 ± 0.000 | 0.237 ± 0.000 | 0.195 ± 0.000 | 37 |
+| `telemanom` | 0.733 ± 0.022 | 70 ± 2 | 17 ± 3 | 0.805 ± 0.028 | 0.335 ± 0.019 | 0.234 ± 0.014 | 94 |
+| `lstm_dynamic` | 0.716 ± 0.028 | 64 ± 2 | 11 ± 3 | 0.851 ± 0.039 | 0.322 ± 0.009 | 0.220 ± 0.007 | 121 |
+| `lstm` (static raw) | 0.080 ± 0.018 | 97 ± 1 | 2314 ± 567 | 0.042 ± 0.010 | 0.390 ± 0.009 | 0.699 ± 0.009 | 19 |
+| `isolation_forest` | 0.062 ± 0.003 | 72 ± 1 | 2133 ± 94 | 0.033 ± 0.002 | 0.302 ± 0.021 | 0.325 ± 0.025 | 27 |
+| `baseline` | 0.056 ± 0.000 | 86 ± 0 | 2881 ± 0 | 0.029 ± 0.000 | 0.237 ± 0.000 | 0.195 ± 0.000 | 37 |
 
-On the 59 channels whose static threshold is calibratable in the reference run (same set for every method; see
-`reports/benchmark/runs.csv`, subset `calibratable`) the ordering is the same.
-
-## What changed the result: the threshold, not the network
-
-* **Same models, new rule.** `lstm` → `lstm_dynamic` keeps every weight and changes only the decision rule:
-  false-alarm events fall from 2314 to 11 (mean over seeds), event F1 rises from
-  0.080 to 0.716.
-* **New network, same rule.** `lstm_dynamic` → `telemanom` changes only the forecaster. Event F1 moves by less than
-  the seed spread; the Telemanom-aligned model finds a few more events and raises a few more false alarms.
-  Under this protocol it does not clearly beat the cheaper ablation.
-* **The cost.** Dynamic methods find fewer labelled events (64-70 of 104 vs 97 for the reference LSTM), have
-  lower point recall (~0.22 vs 0.70) and lower point F1 (~0.33 vs 0.39), and raise alerts later (median decision
-  latency ~90-120 samples vs ~19), partly because decisions are released per 70-sample batch.
-
-## Why the reference LSTM raised 1,764 false alarms (seed 42)
-
-* Thresholds flag a median 0.54% of validation points, but the median **test** false-positive rate is 6.3%: test
-  errors are wider than the short validation segment (20% of a train file, often a few hundred samples) suggested.
-* 59% of false-alarm runs peak below 1.5x the threshold (borderline crossings) and 38% last 5 samples or fewer
-  (flicker); median length 9 samples.
-* They are concentrated: 10 channels produce 63%. Uncalibratable (constant-training) channels account for only 63.
-* Validation-vs-test score shift is a partial explanation only: KS distance correlates with the LSTM's point FPR
-  (Spearman 0.51) but not with its false-alarm event count (-0.31).
-
-The dynamic threshold addresses exactly these: epsilon follows recent errors, pruning keeps only sequences clearly
-separated from the largest normal error, flags are padded and merged, and single points are dropped.
-
-## Operating points
-
-Leave-channels-out (LCO): for each of 5 channel folds, the rule maximising event F1 on the other 4 folds' labels is
-applied to the held-out fold.
-
-| Method | Operating point | Events found | False-alarm events | Event F1 | Point F1 |
-|---|---|---|---|---|---|
-| `baseline` | predeclared | 86 | 2881 | 0.056 | 0.237 |
-| `baseline` | leave-channels-out | 62 | 1613 | 0.070 | 0.229 |
-| `isolation_forest` | predeclared | 72 | 2025 | 0.065 | 0.283 |
-| `isolation_forest` | leave-channels-out | 40 | 518 | 0.121 | 0.219 |
-| `lstm` | predeclared | 97 | 1764 | 0.099 | 0.387 |
-| `lstm` | leave-channels-out | 57 | 332 | 0.231 | 0.407 |
-| `lstm_dynamic` | predeclared | 63 | 12 | 0.704 | 0.317 |
-| `lstm_dynamic` | leave-channels-out | 60 | 11 | 0.686 | 0.316 |
-| `telemanom` | predeclared | 70 | 19 | 0.725 | 0.343 |
-| `telemanom` | leave-channels-out | 68 | 19 | 0.712 | 0.333 |
-
-LCO keeps p = 0.13 in most folds for both dynamic methods. For the static methods LCO moves to much stricter
-thresholds, which cuts false alarms by 1.8-5x but leaves hundreds. Post-hoc p curves (`reports/runs/<run>/calibration/
-dynamic_p_curve.csv`, labelled diagnostic, never used to choose) show the trade-off: for `lstm_dynamic` (seed 42)
-p = 0.05 gives 71/104 events with 55 false alarms; p = 0.3 gives 54/104 with 2.
-
-## Runtime (Apple 8-core CPU, no GPU)
-
-| Step | Cost |
-|---|---|
-| Reference run (`full`) | ~1.0 CPU-hour (sum of per-channel times) |
-| Telemanom-aligned run, per seed | ~7 single-thread process-hours; ~2 h wall-clock with 4 parallel shards |
-| `derive` (lstm_dynamic) | ~17 min per seed (inference only) |
-| Calibration study, per run | 1-2 min |
-
-GPU training was not available here and is not verified; no speed-up is claimed.
-
-## Not done / not verified
-
-* Exact reproduction of the paper: not claimed (differences in `docs/methodology.md` §8).
-* Additional modern models (e.g. TranAD): not added. Published SMAP/MSL numbers for such models commonly use
-  point-adjusted F1 and a different input setup, so they are not comparable with these numbers without re-running
-  them under this protocol, which we did not do.
-* Colab/Kaggle and CUDA execution: not run (the notebook was executed locally in smoke mode only).
+## Not Done / Not Verified
+- Upstream test-set scaling leak: the original Telemanom authors min-max scaled channels using test-set statistics (shared by every method and unremovable downstream).
+- Exact Keras/TF1 Telemanom reproduction (differences in `docs/methodology.md` §8).
+- Cloud GPU / Colab / Kaggle execution (all v2 workloads ran locally on Apple M1 CPU/MPS).
+- Transformer / Foundation-model training (excluded based on TSB-AD NeurIPS 2024 evidence and local compute/disk constraints; documented in `docs/research_evidence.md`).

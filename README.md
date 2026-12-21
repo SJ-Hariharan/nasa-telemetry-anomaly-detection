@@ -1,177 +1,140 @@
-# NASA SMAP/MSL Telemetry Anomaly Detection
+# NASA SMAP/MSL Telemetry Anomaly Detection Lab (v2)
 
-This project runs unsupervised per-channel anomaly detectors on the public Telemanom benchmark: 81 labelled channels from the SMAP satellite and MSL Curiosity rover, with 104 labelled anomaly sequences after merging P-2's overlapping rows. It compares a rolling z-score, Isolation Forest, a reference LSTM forecaster with a validation-quantile threshold, the same saved LSTM models with Telemanom's dynamic threshold (`lstm_dynamic`, an ablation with no retraining), and a Telemanom-aligned LSTM with dynamic threshold (`telemanom`). Each method is scored with point and event metrics on the test split.
+A rigorous, reproducible **9 × 5 factorial benchmark** (detector family × decision engine) and **strictly causal streaming monitoring lab** for the public NASA SMAP/MSL (Telemanom, KDD 2018) spacecraft telemetry dataset — **81 labelled channels, 104 anomaly sequences** (after merging P-2's overlapping rows), **zero point-adjustment** in headline metrics, and **100% local execution** on Apple M1 without a cloud GPU.
 
-Historical, anonymised data, not a live NASA feed. The project has no NASA affiliation, is not a fault-diagnosis system, and is not an exact reproduction of the paper.
+> Historical, anonymised benchmark data — **not** a live NASA feed, **not** affiliated with NASA, and **not** a physical fault-diagnosis system. Statistical flags indicate departure from training behaviour, not verified root causes.
 
-## Results
+## Why v2 Matters: Three Verified Discoveries
 
-All 81 channels; thresholds and settings fixed without test labels; mean ± std over 3 seeds; full table in `reports/benchmark/benchmark.md`.
+1. **79% of v1's `0.099 → 0.725` event-F1 jump was run-fragmentation.** Holding the exact same saved seed-42 reference LSTM weights, threshold, and smoothing span (`30`) fixed, simply adding matched causal persistence (`confirm=5, cooldown=200`) lifts static LSTM event F1 from **`0.099`** (`1,764` false alarms) to **`0.593`** (`124` false alarms) — before any dynamic thresholding or retraining.
+2. **A 0.63-second closed-form linear model beats 7.4 CPU-hour LSTMs.** Across all 81 channels on Apple M1:
+   - **`ar_ridge`** (`lags=100, alpha=100.0`, telemetry only, deterministic single run, **0.63 s** training, **0.25 µs/sample** inference, **3.3 KB** artifact) achieves the **#1 threshold-free VUS-PR** (`0.479` causal, `0.476` batch; constant all-zero baseline = `0.130`) and **#1 strictly causal ESA-ADB $F_{0.5}$** (`0.742`, unadjusted Point F1 `0.467`, `FP=13` under `causal_evt`).
+   - **`sub_pca`** (deterministic, **0.65 s** training, **3.2 KB**) achieves the **#1 `telemanom_batch` ESA $F_{0.5}$** (`0.810`, `FP=6`).
+   - **`tcn`** (lightweight Causal Dilated 1D-CNN, 3 seeds on MPS, **6.4 min/seed**, **28.9 KB**) matches 1-hour LSTM (`0.720 vs 0.716` Event F1 batch, higher Point F1 `0.342 vs 0.322`) at **9.5× faster training** and **7.9× smaller weights**.
+3. **Non-causal batch thresholding carries a hidden timing cost.** Using ESA-ADB's asymmetric timing quality curve (**ADTQC**): among the top-6 detectors, `telemanom_batch` produces **`39.9%–52.0%` premature alarm starts** (from `±100` backward dilation; `isolation_forest` is `20.0%`) and **94–121 sample** median decision latency (3-seed means; `baseline` is `129`; `ADTQC = 0.242–0.349`). Strictly causal `causal_adaptive` cuts premature alarms to **`6.7%–13.3%`** (`lstm`: `6.7%`, `telemanom`: `7.3%`, `tcn`: `9.2%`, `arx_ridge`: `11.7%`, `sub_pca`: `11.8%`, `ar_ridge`: `13.3%`) and halves latency (**46–50.5 samples** for top-5, `61` for `sub_pca`; `ADTQC = 0.383–0.485`, Alarming Precision **`0.944–0.984`**).
 
-| Method | Event F1 | Events found (of 104) | False-alarm events | Event precision | Point F1 | Point recall | Median decision latency (samples) |
-|---|---|---|---|---|---|---|---|
-| Telemanom-aligned LSTM + dynamic threshold (`telemanom`) | 0.733 ± 0.022 | 70 ± 2 | 17 ± 3 | 0.805 ± 0.028 | 0.335 ± 0.019 | 0.234 ± 0.014 | 94 |
-| Reference LSTM models + dynamic threshold (ablation) (`lstm_dynamic`) | 0.716 ± 0.028 | 64 ± 2 | 11 ± 3 | 0.851 ± 0.039 | 0.322 ± 0.009 | 0.220 ± 0.007 | 121 |
-| Reference LSTM, static threshold (`lstm`) | 0.080 ± 0.018 | 97 ± 1 | 2314 ± 567 | 0.042 ± 0.010 | 0.390 ± 0.009 | 0.699 ± 0.009 | 19 |
-| Isolation Forest, static threshold (`isolation_forest`) | 0.062 ± 0.003 | 72 ± 1 | 2133 ± 94 | 0.033 ± 0.002 | 0.302 ± 0.021 | 0.325 ± 0.025 | 27 |
-| Rolling z-score, static threshold (`baseline`) | 0.056 ± 0.000 | 86 ± 0 | 2881 ± 0 | 0.029 ± 0.000 | 0.237 ± 0.000 | 0.195 ± 0.000 | 37 |
+## Headline Results (All 81 Channels, Unadjusted Metrics)
 
-**Best under the protocol: the Telemanom-aligned method** (event F1 0.733 ± 0.022). Its lead over the ablation `lstm_dynamic` (0.716 ± 0.028) is smaller than the seed spread, so the improvement comes from the **dynamic threshold**, not the new network: re-scoring the *same saved* reference LSTM models with it cuts false-alarm events from 2314 to 11 (mean over seeds). The trade-off is plain: the dynamic methods find 64-70 of 104 events instead of 97, have lower point recall and point F1, and alert later (median ~94-121 samples vs 19). If missing events is costlier than false alarms, the reference LSTM's recall is the better operating point; nothing here is evidence of operational fitness.
+Full 9 × 5 matrix, 59-channel calibratable subset, PA%K diagnostic curve, and per-seed breakdown live in [`reports/benchmark/factorial_matrix.md`](reports/benchmark/factorial_matrix.md) and [`EXPERIMENTS.md`](EXPERIMENTS.md).
 
-## Quick start (no download, ~2 minutes)
+### Strictly Causal Online Engines (`causal_adaptive` & `causal_evt`, zero future lookahead)
+
+| Detector | Rule | Seeds | ESA Event F0.5 | Event F1 | TP/104 | FP | Alarming P | ADTQC (dec) | VUS-PR | Point F1 | Med dec lat |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ar_ridge` | `causal_evt` (`q=1e-4`) | 1 | **0.742** | 0.655 | 57 | 13 | 0.966 | 0.457 | — | **0.467** | 47 |
+| `arx_ridge` | `causal_evt` (`q=1e-4`) | 1 | 0.694 | 0.667 | 65 | 26 | 0.942 | 0.466 | — | **0.471** | 48 |
+| `lstm` | `causal_adaptive` | 3 | 0.731 ± 0.010 | 0.664 ± 0.008 | 60 ± 1 | 17 ± 2 | 0.963 ± 0.008 | **0.485 ± 0.019** | 0.448 ± 0.002 | 0.264 ± 0.006 | 48 |
+| `telemanom` | `causal_adaptive` | 3 | 0.728 ± 0.026 | **0.680 ± 0.021** | 64 ± 2 | 20 ± 3 | 0.965 ± 0.008 | 0.432 ± 0.011 | 0.467 ± 0.007 | 0.263 ± 0.011 | 49 |
+| `ar_ridge` | `causal_adaptive` | 1 | 0.728 | 0.663 | 60 | 17 | **0.984** | 0.438 | **0.479** | 0.243 | 50 |
+| `arx_ridge` | `causal_adaptive` | 1 | 0.714 | 0.656 | 60 | 19 | **0.984** | 0.454 | 0.467 | 0.247 | 46 |
+| `tcn` | `causal_adaptive` | 3 | 0.713 ± 0.030 | 0.661 ± 0.018 | 61 ± 2 | 20 ± 5 | 0.949 ± 0.007 | 0.461 ± 0.007 | 0.434 ± 0.004 | 0.271 ± 0.005 | 46 |
+| `sub_pca` | `causal_adaptive` | 1 | 0.657 | 0.583 | 51 | 20 | 0.944 | 0.383 | 0.418 | 0.224 | 61 |
+| `isolation_forest` | `causal_adaptive` | 3 | 0.636 ± 0.018 | 0.489 ± 0.017 | 37 ± 2 | 9 ± 1 | 1.000 ± 0.000 | 0.275 ± 0.035 | 0.302 ± 0.007 | 0.224 ± 0.036 | 44 |
+| `baseline` | `causal_adaptive` | 1 | 0.507 | 0.531 | 60 | 62 | 0.811 | 0.301 | 0.385 | 0.221 | 46 |
+| `robust_ewma` | `causal_adaptive` | 1 | 0.450 | 0.508 | 67 | 93 | 0.770 | 0.396 | 0.418 | 0.237 | 44 |
+
+*(Note: `n_seeds=1` rows are deterministic closed-form/statistical models with zero seed variance. VUS-PR is computed per unique score stream — `causal_evt` shares the causal EWMA-60 stream with `causal_adaptive`. `causal_evt` is a fixed-margin drift-baseline POT/EVT threshold fitted once on validation residuals without online GPD refitting.)*
+
+### Ablation 1: Confound Decomposition (seed 42, same saved reference LSTM weights in rows 1–7)
+
+| Step | Event F1 | Event F0.5 | TP/104 | FP | Point F1 | Premature % | ADTQC (dec) | Med dec lat |
+|---|---|---|---|---|---|---|---|---|
+| 1. Reference LSTM (`span=30, static_raw`) | 0.099 | 0.064 | 97 | 1764 | 0.387 | 22.7% | 0.498 | 16 |
+| 2. + causal persistence (`static_matched`) | **0.593** | 0.488 | 96 | 124 | 0.342 | 41.7% | 0.314 | 14 |
+| 3. + `causal_adaptive` (`span=30, wf=0`) | 0.677 | 0.721 | 64 | 21 | 0.254 | **4.7%** | 0.452 | 45 |
+| 4. + `causal_adaptive` (`span=60, wf=0`) | 0.670 | 0.743 | 60 | 15 | 0.258 | 6.7% | 0.463 | 46 |
+| 5. Reference LSTM + `telemanom_batch` (`span=30, wf=0`) | 0.718 | 0.695 | 79 | 37 | 0.339 | 44.3% | 0.296 | 99 |
+| 6. + smoothing `span=105` (`wf=0`) | 0.693 | 0.767 | 62 | 13 | 0.310 | 40.3% | 0.332 | 119 |
+| 7. + `warmup_fill=250` (exact v1 `lstm_dynamic`) | 0.704 | 0.780 | 63 | 12 | 0.317 | 39.7% | 0.327 | 119 |
+| 8. Telemanom-aligned LSTM (`span=105, wf=250`) | 0.725 | 0.761 | 70 | 19 | 0.343 | 52.9% | 0.339 | 84 |
+
+### Measured Compute Efficiency (Apple M1, 81 Channels)
+
+| Detector | Train time (81 ch) | Infer (µs/sample) | Peak alloc (MB) | Model size P-1 (KB) |
+|---|---|---|---|---|
+| `baseline` | 0.06 s | 0.21 | 0.472 | 0.3 |
+| `ar_ridge` | **0.63 s** | **0.25** | 6.672 | **3.3** |
+| `sub_pca` | **0.65 s** | **0.33** | 13.100 | **3.2** |
+| `robust_ewma` | 0.69 s | 1.70 | 13.228 | 0.3 |
+| `arx_ridge` | 0.92 s | 0.69 | 19.178 | 4.4 |
+| `isolation_forest` | 21.10 s | 8.80 | 2.849 | 2494.0 |
+| `tcn` (MPS) | 386.66 s | 132.14 | 11.950 | 28.9 |
+| `lstm` (CPU) | 3,674.86 s | 183.22 | 19.697 | 227.3 |
+| `telemanom` (CPU) | 26,568.00 s | 503.32 | 48.992 | 344.6 |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Raw["NASA SMAP/MSL (.npy, SHA-256 verified)"] --> Split["Chronological 80/20 Train/Val Split"]
+    Split --> Det["9 Detectors (Statistical / AR(X)-Ridge / Sub-PCA / IForest / TCN / LSTM / Telemanom)"]
+    Det --> Rules["5 Decision Engines (static_raw / static_matched / causal_evt / causal_adaptive / telemanom_batch)"]
+    Rules --> Eval["Modern Metrics (VUS-PR, ESA F0.5, Alarming P, ADTQC, Affiliation, PA%K)"]
+    Rules --> Stream["StreamingMonitor (NaN imputation, stale suppression, flatline, KS drift)"]
+    Stream --> Attr["Grounded Attribution (excursion, residual, ARX weights, cmd transitions -> MD/JSON)"]
+    Eval --> UI["7-Page Streamlit Mission-Ops Lab (offline fresh-clone ready)"]
+    Attr --> UI
+```
+
+## Quick Start (No Download Required)
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt    # exact pins: requirements-lock.txt
+pip install -r requirements.txt
 streamlit run app/dashboard.py
 ```
 
-The app works on a fresh clone from committed artifacts. It never trains or downloads anything. Saved model weights are not committed, so Inference needs a local run on a fresh clone.
+The dashboard works immediately from committed artifacts under `reports/benchmark/` and `reports/showcase/` (7 showcase channels with forecasts, causal adaptive predictions, and batch predictions). Saved model weights are gitignored.
 
-* `reports/benchmark/`: cross-run comparison.
-* `reports/showcase/`: telemetry, scores and predictions for 7 channels, picked by a fixed rule. Saved models for 2 channels are written locally by `showcase` (gitignored, not committed).
-* `reports/runs/<run>/`: metrics, events, false alarms and calibration for each run.
+## Reproduce Everything
 
-Dashboard pages: Overview, Compare methods, Channel timeline, Detections & errors, Historical replay, Inference and Reproduce.
+```bash
+# 1. Data acquisition (SHA-256 verified HF mirror) & validation
+python -m src.cli download && python -m src.cli validate
 
-* **Historical replay** is labelled "Historical replay — not live telemetry". It feeds archived samples in order; the dynamic threshold releases decisions per 70-sample batch.
-* **Inference** takes an uploaded CSV with a `value` column and optional `cmd_0..` 0/1 columns, or an archived segment.
+# 2. Tests & artifact consistency verification
+python -m pytest -q
+python scripts/verify_artifacts.py
 
-| Symptom | Fix |
-|---|---|
-| `streamlit: command not found` | Activate the venv (`source .venv/bin/activate`) or run `python -m streamlit run app/dashboard.py`. |
-| Port busy | `streamlit run app/dashboard.py --server.port 8502` |
+# 3. v2 Fast Classical / Linear / Subspace baselines (~4 s CPU for all 81 channels)
+python -m src.cli all --config configs/classical_v2.yaml
 
-`python -m src.cli demo` runs the pipeline on synthetic data in ~30 s; it is labelled SIMULATED and not NASA results.
+# 4. v2 Lightweight Causal Dilated TCN (3 seeds, ~6 min/seed on Apple MPS)
+python -m src.cli all --config configs/tcn_v2.yaml
+python -m src.cli all --config configs/tcn_v2_seed1.yaml
+python -m src.cli all --config configs/tcn_v2_seed2.yaml
 
-## Reproduce
+# 5. Full 9x5 factorial benchmark, fault-injection resilience suite & offline showcase
+python -m src.cli factorial
+python -m src.cli resilience --run classical_v2 --method arx_ridge
+python -m src.cli compare && python -m src.cli showcase
+```
 
-1. **Get the data, then validate it.**
+*(Reference v1 runs `full*`, `lstm_dynamic*`, and `telemanom*` are preserved untouched.)*
 
-   ```bash
-   python -m src.cli download                            # verified downloader, ~166 MB on disk, SHA-256 checked against a pinned mirror
-   python -m src.cli download --from-dir /path/to/copy   # or import an existing copy (e.g. an attached Kaggle dataset); each file is checked against src/data/checksums.json
-   python -m src.cli validate
-   ```
-
-2. **Run the tests.** About 5 minutes on CPU. The notebook test is opt-in.
-
-   ```bash
-   python -m pytest -q
-   RUN_NOTEBOOK=1 python -m pytest tests/test_notebook.py
-   ```
-
-3. **Smoke run.** 3 channels, tiny model, ~2 minutes. Metrics are not meaningful.
-
-   ```bash
-   python -m src.cli all --config configs/telemanom_smoke.yaml
-   ```
-
-4. **Reference run.** About 1 hour on CPU. Seeds: `configs/seed1.yaml`, `configs/seed2.yaml`.
-
-   ```bash
-   python -m src.cli all --config configs/default.yaml --resume
-   ```
-
-5. **Telemanom-aligned run.** This is the slowest step: several CPU-hours for 81 channels (measured: about 7 single-thread process-hours per seed, about 2 h wall-clock with 4 parallel shards on an 8-core Apple CPU). It can be split across processes, then collected and evaluated. Seeds: `configs/telemanom_seed1.yaml`, `configs/telemanom_seed2.yaml`.
-
-   ```bash
-   # optional: train 4 shards in parallel first (each skips channels already finished)
-   for i in 0 1 2 3; do python -m src.cli train --config configs/telemanom.yaml --shard $i/4 --resume & done; wait
-   # collect every channel (trains any that are missing) and evaluate
-   python -m src.cli all --config configs/telemanom.yaml --resume
-   ```
-
-6. **Ablation (no training).** Needs the saved models from the reference run. Also `lstm_dynamic_seed1.yaml` and `lstm_dynamic_seed2.yaml`.
-
-   ```bash
-   python -m src.cli derive --config configs/lstm_dynamic.yaml
-   ```
-
-7. **Calibration studies, comparison and showcase.** `compare` writes `reports/benchmark/`; `showcase` writes `reports/showcase/`.
-
-   ```bash
-   python -m src.cli calibration --run full        # also --run telemanom, --run lstm_dynamic
-   python -m src.cli compare
-   python -m src.cli showcase
-   ```
-
-8. **Inference from saved models.**
-
-   ```bash
-   python -m src.cli predict --run telemanom --method telemanom --channel P-1 --input my.csv
-   ```
-
-New experiments always use new run names. The committed reference runs (`full`, `full_seed1`, `full_seed2`) are never overwritten.
-
-## Colab / Kaggle
-
-`notebooks/run_pipeline.ipynb` runs the real CLI. It finds an attached Kaggle copy (checksum-verified) or uses the downloader. `SMOKE=True` is the default; set `SMOKE=False` for a resumable full run. Outputs are zipped to `/kaggle/working`, copied to Google Drive if it is mounted, or written to `outputs/`. The notebook has been executed locally in smoke mode only; it has NOT been run on Colab or Kaggle.
-
-## GPU
-
-Set `device: auto` (or `cuda`) under `telemanom:` or `lstm:` in a config. If CUDA is absent, the run falls back to CPU with a warning. Scoring always runs on CPU, so results do not depend on where training ran.
-
-GPU training has not been verified and no speed-up is claimed; the benchmark trains 81 small per-channel models, so a GPU may not help much.
-
-## How it works
-
-Per channel:
-
-1. The train file is split chronologically 80/20 into fit and validation parts. The scaler is fit on the fit part only.
-2. The detectors are trained on the fit part.
-3. Static thresholds are the 99.5% quantile of validation scores.
-4. The dynamic threshold is Telemanom's label-free nonparametric threshold with pruning (p = 0.13), computed on the series being judged.
-5. Test labels are joined only for evaluation.
-
-Metrics: micro point precision, recall and F1, plus event metrics. An event is found if any flagged point overlaps it. A false-alarm event is a flagged run that overlaps no label. No point-adjust is applied.
-
-See [`docs/methodology.md`](docs/methodology.md), [`docs/limitations.md`](docs/limitations.md), [`docs/dataset.md`](docs/dataset.md), [`docs/architecture.md`](docs/architecture.md) and [`EXPERIMENTS.md`](EXPERIMENTS.md).
+## Key Documentation
+- [`EXPERIMENTS.md`](EXPERIMENTS.md) — Complete experimental log (v1 + v2 factorial, PA%K, command ablation, LCO, resilience)
+- [`docs/case_study.md`](docs/case_study.md) — Engineering decisions, negative results, and trade-offs
+- [`docs/research_evidence.md`](docs/research_evidence.md) — Primary-source literature review (Telemanom, Wu & Keogh, PA%K, Affiliation, VUS-PR, TSB-AD, ESA-ADB, SPOT/DSPOT)
+- [`docs/portfolio_kit.md`](docs/portfolio_kit.md) — Resume bullets, 60s pitch, 10 technical interview Q&As, demo walkthrough
+- [`docs/limitations.md`](docs/limitations.md) & [`docs/dataset.md`](docs/dataset.md) — Dataset quirks, leakage disclosure, provenance
 
 ## Limitations
+- The benchmark authors min-max scaled channels using test-set statistics (unremovable upstream leakage shared by all methods).
+- 19 of 81 channels are constant during training; static calibration collapses near 0, so both 81-channel and 59-calibratable-channel subsets are reported.
+- Command indicators are mission-dependent (helped MSL recall under `telemanom_batch`, hurt `static_raw` false alarms overall).
+- `causal_evt` (fixed-margin drift-baseline POT/EVT, `q=1e-4`, no online GPD refit) excelled on regularized linear residuals (`ar_ridge` `F0.5=0.742`) but produced more false alarms on non-stationary neural residuals (`tcn` `FP=54`).
+- `PA%0` (classical point adjustment) is computed **strictly as an inflation diagnostic** (`baseline` hits `PA%0=0.772` vs `PA%100=0.237`). Never used as a headline metric.
 
-* The dataset is min-max scaled by its authors using test-set statistics. All methods share this property.
-* Labels are approximate: they are historical expert annotations derived from incident reports.
-* Telemanom's constants were chosen by the paper's authors on this benchmark. They were not tuned here, but they may favour that method slightly.
-* The event metric counts any overlap as a hit, which is lenient. Long flagged segments score well under it, so point metrics are reported alongside.
-* The dynamic threshold needs up to 69 future samples (batch release) and about 2,100 samples before its first decision.
-* 22 channels (19 with a constant training signal) cannot get a calibrated static threshold.
-* These are offline benchmark results, not operational evidence.
+## References & License
+- Hundman et al., *Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding*, KDD 2018 ([arXiv:1802.04431](https://arxiv.org/abs/1802.04431))
+- Siffer et al., *Anomaly Detection in Streams with Extreme Value Theory*, KDD 2017 ([hal-01640325](https://hal.science/hal-01640325))
+- Wu & Keogh, *Current Time Series Anomaly Detection Benchmarks are Flawed*, TKDE 2021 ([arXiv:2009.13807](https://arxiv.org/abs/2009.13807))
+- Kim et al., *Towards a Rigorous Evaluation of Time-Series Anomaly Detection*, AAAI 2022 ([arXiv:2109.05257](https://arxiv.org/abs/2109.05257))
+- Huet et al., *Local Evaluation of Time Series Anomaly Detection Algorithms*, KDD 2022 ([arXiv:2206.13167](https://arxiv.org/abs/2206.13167))
+- Paparrizos et al., *Volume Under the Surface*, VLDB 2022 ([PVLDB 15(11)](https://www.vldb.org/pvldb/vol15/p2774-paparrizos.pdf))
+- Liu & Paparrizos, *The Elephant in the Room: Towards A Reliable Time-Series Anomaly Detection Benchmark (TSB-AD)*, NeurIPS 2024
+- Kotowski et al., *European Space Agency Benchmark for Anomaly Detection in Satellite Telemetry (ESA-ADB)*, 2024–2025 ([arXiv:2406.17826](https://arxiv.org/abs/2406.17826))
 
-## Data source, citation and licences
-
-* **Data:** NASA SMAP and MSL telemetry released with the Telemanom benchmark. Values are anonymised and min-max
-  scaled by the dataset authors (using test-set statistics, a known benchmark property; see
-  [`docs/limitations.md`](docs/limitations.md)).
-* **Labels:** historical expert annotations derived from incident reports (`labeled_anomalies.csv`). Boundaries are
-  approximate; T-10 has no labels; P-2's duplicate rows are merged.
-* **Provenance:** the original S3 archive now returns HTTP 403, so the downloader uses the Hugging Face mirror
-  `lxr11111/telemanom` pinned to one commit, verifies every file's SHA-256, and cross-checks the labels against
-  the canonical repository ([`docs/dataset.md`](docs/dataset.md)).
-* **Cite:** K. Hundman, V. Constantinou, C. Laporte, I. Colwell, T. Söderström. *Detecting Spacecraft Anomalies
-  Using LSTMs and Nonparametric Dynamic Thresholding.* KDD 2018 ([arXiv:1802.04431](https://arxiv.org/abs/1802.04431)).
-  Code: [github.com/khundman/telemanom](https://github.com/khundman/telemanom).
-* **Licences:** this project's code is MIT ([`LICENSE`](LICENSE)). The data is © Caltech under BSD-3-clause-style
-  terms and is downloaded separately. The only data committed are the 7 test-file excerpts in `reports/showcase/` used by
-  the offline app.
-
-## Repository layout
-
-```
-app/                     Streamlit dashboard
-src/
-  cli.py                 command-line entry point
-  pipeline.py            per-channel training and scoring
-  replay.py              historical replay
-  showcase.py            showcase export
-  data/                  download, loader, validation
-  models/                detectors, lstm, dynamic_threshold, decision, thresholds, persistence
-  evaluation/            evaluate, metrics, calibration, compare
-  inference/             input validation and scoring with saved models
-configs/                 run configurations
-reports/                 benchmark/, showcase/, runs/<run>/
-notebooks/               exploratory_analysis.ipynb (EDA), run_pipeline.ipynb
-tests/                   unit, integration and dashboard tests
-docs/                    methodology, dataset, architecture, limitations
-```
+Code is MIT licensed ([`LICENSE`](LICENSE)). Data is © Caltech under BSD-3-clause-style terms and downloaded separately via SHA-256 verified mirror.
