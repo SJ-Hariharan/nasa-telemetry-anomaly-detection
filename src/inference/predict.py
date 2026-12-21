@@ -22,12 +22,14 @@ def warmup_length(bundle: DetectorBundle) -> int:
     return int(bundle.detector.warmup)
 
 
-def frame_to_array(df: pd.DataFrame, n_features: int) -> tuple[np.ndarray, list[str]]:
+def frame_to_array(df: pd.DataFrame, n_features: int, handle_missing: bool = False) -> tuple[np.ndarray, list[str]]:
     """Validate a telemetry table and convert it to the (n, n_features) array the model expects.
 
     Required: a numeric ``value`` column. Optional: ``cmd_0..cmd_{n_features-2}`` 0/1 columns.
     If command columns are absent they are assumed inactive (0) and a warning is returned,
     because models that use commands will then see a different input distribution.
+    When ``handle_missing=True``, NaN/inf values are causally forward-filled with a warning
+    (and quality summary) instead of raising ``ValueError``.
     """
     warnings: list[str] = []
     if "value" not in df.columns:
@@ -36,7 +38,17 @@ def frame_to_array(df: pd.DataFrame, n_features: int) -> tuple[np.ndarray, list[
         raise ValueError(f"Input has {len(df)} rows; limit is {MAX_ROWS}")
     values = pd.to_numeric(df["value"], errors="coerce").to_numpy(dtype=np.float64)
     if not np.isfinite(values).all():
-        raise ValueError("'value' column contains missing or non-numeric entries")
+        if not handle_missing:
+            raise ValueError("'value' column contains missing or non-numeric entries")
+        from src.streaming.engine import sanitize_telemetry_series
+
+        n_bad = int((~np.isfinite(values)).sum())
+        values, qflags, _ = sanitize_telemetry_series(values)
+        n_stale = sum(1 for f in qflags if f == "stale_dropout")
+        warnings.append(
+            f"Missing/non-finite telemetry: {n_bad} entries causally forward-filled "
+            f"({n_stale} prolonged stale-dropout steps)."
+        )
     arr = np.zeros((len(df), n_features), dtype=np.float32)
     arr[:, 0] = values
     cmd_cols = [f"cmd_{i}" for i in range(n_features - 1)]
