@@ -117,7 +117,6 @@ python -m src.cli compare && python -m src.cli showcase
 - [`EXPERIMENTS.md`](EXPERIMENTS.md) — Complete experimental log (v1 + v2 factorial, PA%K, command ablation, LCO, resilience)
 - [`docs/case_study.md`](docs/case_study.md) — Engineering decisions, negative results, and trade-offs
 - [`docs/research_evidence.md`](docs/research_evidence.md) — Primary-source literature review (Telemanom, Wu & Keogh, PA%K, Affiliation, VUS-PR, TSB-AD, ESA-ADB, SPOT/DSPOT)
-- [`docs/portfolio_kit.md`](docs/portfolio_kit.md) — Resume bullets, 60s pitch, 10 technical interview Q&As, demo walkthrough
 - [`docs/limitations.md`](docs/limitations.md) & [`docs/dataset.md`](docs/dataset.md) — Dataset quirks, leakage disclosure, provenance
 
 ## Limitations
