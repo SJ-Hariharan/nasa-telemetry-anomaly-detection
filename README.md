@@ -2,6 +2,8 @@
 
 A rigorous, reproducible **9 × 5 factorial benchmark** (detector family × decision engine) and **strictly causal streaming monitoring lab** for the public NASA SMAP/MSL (Telemanom, KDD 2018) spacecraft telemetry dataset — **81 labelled channels, 104 anomaly sequences** (after merging P-2's overlapping rows), **zero point-adjustment** in headline metrics, and **100% local execution** on Apple M1 without a cloud GPU.
 
+Made by [Hariharan S J](https://hariharansj.com).
+
 > Historical, anonymised benchmark data — **not** a live NASA feed, **not** affiliated with NASA, and **not** a physical fault-diagnosis system. Statistical flags indicate departure from training behaviour, not verified root causes.
 
 ## Why v2 Matters: Three Verified Discoveries
