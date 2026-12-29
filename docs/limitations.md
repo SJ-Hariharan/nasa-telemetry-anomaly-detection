@@ -27,7 +27,8 @@
 ## Method
 
 * **Per-channel univariate scoring.** Cross-channel correlations (a valuable signal in real operations)
-  are ignored. Commands are used only by the LSTM (inputs) and Isolation Forest (activity count).
+  are ignored. Commands are inputs to `lstm`, `telemanom`, `tcn` and `arx_ridge` (which sees them at t-1 and t-2),
+  and Isolation Forest uses an activity count. The other detectors see telemetry only.
 * **Thresholds:** one fixed quantile (99.5%) for every channel and method. With very constant validation
   scores the threshold collapses towards zero, so any change is flagged. The LSTM validation split
   serves both early stopping and calibration (mild optimism).
@@ -63,7 +64,7 @@
 
 ## What the reference runs showed
 
-* **The dynamic threshold removes most false alarms.** Re-scoring the same saved LSTM models with Telemanom's dynamic threshold (`lstm_dynamic`) reduces false-alarm events from 1,764 to 12 (seed 42) while finding 63 of 104 events instead of 97; see EXPERIMENTS.md.
+* **The dynamic threshold removes most false alarms.** Re-scoring the same saved LSTM models with Telemanom's dynamic threshold (`lstm_dynamic`) reduces false-alarm events from 1,764 to 12 (seed 42) while finding 63 of 104 events instead of 97; see EXPERIMENTS.md. Most of the event-F1 gain does not need it, though: on the same models, causal persistence alone (`static_matched`) cuts false-alarm events to 124 while finding 96 events (README, Ablation 1).
 
 * **22 channels cannot be calibrated.** 19 have a constant training signal, and 3 more have a constant validation segment
   for the baseline. For them the 99.5% validation quantile is ~0, so any test deviation is flagged. They produce 52% of the

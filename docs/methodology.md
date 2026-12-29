@@ -129,8 +129,9 @@ Two methods use the nonparametric dynamic threshold of Hundman et al. (2018), im
 | `telemanom` | new LSTM with the paper's settings: l_s = 250, 2 x 80 units, dropout 0.3, 10-step horizon (1-step forecast scored), batch 64, <= 35 epochs, patience 10, min_delta 3e-4, last epoch kept, raw [-1, 1] units, all training windows | dynamic threshold |
 | `lstm_dynamic` | the **saved reference LSTM models** of `full` / `full_seed1` / `full_seed2`, unchanged | dynamic threshold |
 
-`lstm_dynamic` is an ablation: comparing it with `lstm` changes only the decision rule; comparing it with
-`telemanom` changes only the forecaster. Both use EWMA span 105 and the start-up fill of the first 250 smoothed errors.
+`lstm_dynamic` is an ablation: comparing it with `lstm` changes the error smoothing and the decision rule; comparing
+it with `telemanom` changes only the forecaster. Both use EWMA span 105 and the start-up fill of the first 250 smoothed
+errors, where `lstm` uses span 30 and no fill. README Ablation 1 separates the two effects.
 
 **Why it is protocol-valid.** The dynamic threshold reads no labels; it is computed from the smoothed errors and
 values of the series being judged, with the published parameters (p = 0.13, 30 x 70 windows, buffer 100, z in

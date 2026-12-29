@@ -122,7 +122,7 @@ python -m src.cli compare && python -m src.cli showcase
 
 ## Limitations
 - The benchmark authors min-max scaled channels using test-set statistics (unremovable upstream leakage shared by all methods).
-- 19 of 81 channels are constant during training; static calibration collapses near 0, so both 81-channel and 59-calibratable-channel subsets are reported.
+- 22 of 81 channels cannot be calibrated (19 are constant during training, 3 more have a flat validation segment); static calibration collapses near 0, so both 81-channel and 59-calibratable-channel subsets are reported.
 - Command indicators are mission-dependent (helped MSL recall under `telemanom_batch`, hurt `static_raw` false alarms overall).
 - `causal_evt` (fixed-margin drift-baseline POT/EVT, `q=1e-4`, no online GPD refit) excelled on regularized linear residuals (`ar_ridge` `F0.5=0.742`) but produced more false alarms on non-stationary neural residuals (`tcn` `FP=54`).
 - `PA%0` (classical point adjustment) is computed **strictly as an inflation diagnostic** (`baseline` hits `PA%0=0.772` vs `PA%100=0.237`). Never used as a headline metric.
@@ -137,4 +137,4 @@ python -m src.cli compare && python -m src.cli showcase
 - Liu & Paparrizos, *The Elephant in the Room: Towards A Reliable Time-Series Anomaly Detection Benchmark (TSB-AD)*, NeurIPS 2024
 - Kotowski et al., *European Space Agency Benchmark for Anomaly Detection in Satellite Telemetry (ESA-ADB)*, 2024–2025 ([arXiv:2406.17826](https://arxiv.org/abs/2406.17826))
 
-Code is MIT licensed ([`LICENSE`](LICENSE)). Data is © Caltech under BSD-3-clause-style terms and downloaded separately via SHA-256 verified mirror.
+Code is MIT licensed ([`LICENSE`](LICENSE)). Data is © Caltech under BSD-3-clause-style terms and downloaded separately via SHA-256 verified mirror; the only telemetry committed here is the 7 test-file excerpts in `reports/showcase/` used by the offline app.

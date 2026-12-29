@@ -86,7 +86,7 @@ class ARXRidgeDetector:
     """Strictly causal ARX-Ridge one-step-ahead forecaster with exact linear feature attributions.
 
     Predicts ``x_t`` from ``lags`` past telemetry values and (optionally) past command indicators at
-    ``t-1`` and ``t-2``. Closed-form Ridge regression runs ~8,000x faster than LSTM across all 81
+    ``t-1`` and ``t-2``. Closed-form Ridge regression runs ~4,000x faster than LSTM across all 81
     channels while providing deterministic weights and exact additive attributions.
     """
 
