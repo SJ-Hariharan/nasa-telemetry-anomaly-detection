@@ -7,7 +7,7 @@ A rigorous, reproducible **9 × 5 factorial benchmark** (detector family × deci
 ## Why v2 Matters: Three Verified Discoveries
 
 1. **79% of v1's `0.099 → 0.725` event-F1 jump was run-fragmentation.** Holding the exact same saved seed-42 reference LSTM weights, threshold, and smoothing span (`30`) fixed, simply adding matched causal persistence (`confirm=5, cooldown=200`) lifts static LSTM event F1 from **`0.099`** (`1,764` false alarms) to **`0.593`** (`124` false alarms) — before any dynamic thresholding or retraining.
-2. **A 0.63-second closed-form linear model beats 7.4 CPU-hour LSTMs.** Across all 81 channels on Apple M1:
+2. **A 0.63-second closed-form linear model keeps up with 7.4 CPU-hour LSTMs.** Its lead is small: under the same `causal_adaptive` rule the LSTM is level on ESA $F_{0.5}$ (`0.731 ± 0.010` vs `0.728`), and on the 59 calibratable channels `telemanom` is level on VUS-PR (`0.467 ± 0.009` vs `0.466`). Across all 81 channels on Apple M1:
    - **`ar_ridge`** (`lags=100, alpha=100.0`, telemetry only, deterministic single run, **0.63 s** training, **0.25 µs/sample** inference, **3.3 KB** artifact) achieves the **#1 threshold-free VUS-PR** (`0.479` causal, `0.476` batch; constant all-zero baseline = `0.130`) and **#1 strictly causal ESA-ADB $F_{0.5}$** (`0.742`, unadjusted Point F1 `0.467`, `FP=13` under `causal_evt`).
    - **`sub_pca`** (deterministic, **0.65 s** training, **3.2 KB**) achieves the **#1 `telemanom_batch` ESA $F_{0.5}$** (`0.810`, `FP=6`).
    - **`tcn`** (lightweight Causal Dilated 1D-CNN, 3 seeds on MPS, **6.4 min/seed**, **28.9 KB**) matches 1-hour LSTM (`0.720 vs 0.716` Event F1 batch, higher Point F1 `0.342 vs 0.322`) at **9.5× faster training** and **7.9× smaller weights**.

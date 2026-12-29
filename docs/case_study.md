@@ -20,7 +20,7 @@ Holding the exact same saved seed-42 reference LSTM weights, threshold, and smoo
 
 Moving from `static_raw` to `static_matched` recovers **+0.494** of the **+0.626** gap (`0.099 → 0.725`, seed 42) — **79%** — before introducing dynamic thresholding or retraining.
 
-### 2. A 0.63-Second Linear Model Matches or Beats 7.4 CPU-Hour LSTMs
+### 2. A 0.63-Second Linear Model Keeps Up with 7.4 CPU-Hour LSTMs
 On Apple M1 hardware across all 81 channels:
 - **`ar_ridge`** (`lags=100, alpha=100.0`, telemetry only, deterministic single run): **0.63 s** training, **0.25 µs/sample** inference, **3.3 KB** artifact.
   - **#1 VUS-PR** under both `causal_adaptive` (**`0.479`**) and `telemanom_batch` (**`0.476`**; constant all-zero baseline = **`0.130`**).
